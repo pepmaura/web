@@ -433,7 +433,7 @@ export function initGallery({
   scene.fog = new THREE.Fog(PALETTE.bg, 10, 44);
 
   const camera = new THREE.PerspectiveCamera(
-    initial.w >= initial.h ? 54 : 68,
+    initial.w >= initial.h ? 54 : 76,
     initial.w / initial.h,
     0.05,
     100
@@ -565,6 +565,8 @@ export function initGallery({
     }
   }
 
+  const isTouch = window.matchMedia("(pointer: coarse)").matches;
+
   function isNarrow() {
     const { w, h } = getSize();
     return w < 680 || h > w;
@@ -577,17 +579,18 @@ export function initGallery({
 
   function getWalkPose(th) {
     return isNarrow()
-      ? { th, r: 15.2, yaw: -0.32, y: 2.55, pitch: -0.04 }
+      ? { th, r: 15.1, yaw: -0.26, y: 2.65, pitch: -0.02 }
       : { th, r: 15.4, yaw: -0.24, y: 2.65, pitch: -0.04 };
   }
 
   function getFocusPose(item) {
-    const dist = isNarrow() ? 6.6 : 5.35;
-    const y = isNarrow() ? PY - 0.45 : PY - 0.32;
+    // Corridor width is R - RIN = 5.8 m; keep camera strictly inside [RIN + 0.55, R - 0.55]
+    const dist = isNarrow() ? 5.15 : 5.05;
+    const y = isNarrow() ? PY - 0.18 : PY - 0.32;
     if (item.wall === "outer") {
-      return { th: item.angle, r: R - dist, yaw: Math.PI / 2, y, pitch: 0 };
+      return { th: item.angle, r: Math.max(RIN + 0.55, R - dist), yaw: Math.PI / 2, y, pitch: 0 };
     }
-    return { th: item.angle, r: RIN + dist, yaw: -Math.PI / 2, y, pitch: 0 };
+    return { th: item.angle, r: Math.min(R - 0.55, RIN + dist), yaw: -Math.PI / 2, y, pitch: 0 };
   }
 
   const D = getWalkOffset();
@@ -734,9 +737,11 @@ export function initGallery({
       return;
     }
 
-    // Gentle organic edge-steering when hovering left/right 22% of the gallery
+    // Gentle organic edge-steering when hovering left/right 22% of the gallery (desktop mouse only)
     const nx = (e.clientX - rect.left) / rect.width;
-    if (nx < 0.22) {
+    if (isTouch) {
+      edgeSteer = 0;
+    } else if (nx < 0.22) {
       edgeSteer = (0.22 - nx) / 0.22; // positive -> drift back/left
     } else if (nx > 0.78) {
       edgeSteer = -((nx - 0.78) / 0.22); // negative -> drift forward/right
@@ -809,7 +814,7 @@ export function initGallery({
 
   function onResize() {
     const { w, h } = getSize();
-    camera.fov = w >= h ? 54 : 68;
+    camera.fov = w >= h ? 54 : 76;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));

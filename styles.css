@@ -564,6 +564,7 @@ h3 {
 
 .recent-item {
   display: grid;
+  align-content: start;
   gap: 0.25rem;
   text-align: start;
   padding-block: 0.875rem;
@@ -1313,6 +1314,18 @@ h3 {
   .menu-toggle {
     display: inline-flex;
     align-items: center;
+  }
+
+  .embedded-gallery {
+    aspect-ratio: 4 / 3.4;
+    min-block-size: 19rem;
+    max-block-size: 26rem;
+  }
+
+  .embedded-gallery-hint {
+    inset-inline: 0.75rem;
+    inset-block-end: 0.75rem;
+    font-size: 0.6875rem;
   }
 
   .hero-facts {
