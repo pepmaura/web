@@ -68,13 +68,43 @@ function drawCoverImage(ctx, img, x, y, w, h, focusX = 0.5, focusY = 0.4) {
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
-function createPosterTexture(work, index, maxAniso, photoEntry = null) {
+function canvasToDataTexture(canvas) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const { width, height } = canvas;
+  const src = ctx.getImageData(0, 0, width, height).data;
+  const rowBytes = width * 4;
+  const flipped = new Uint8Array(src.length);
+  for (let y = 0; y < height; y++) {
+    const srcOff = (height - 1 - y) * rowBytes;
+    flipped.set(src.subarray(srcOff, srcOff + rowBytes), y * rowBytes);
+  }
+  const tex = new THREE.DataTexture(
+    flipped,
+    width,
+    height,
+    THREE.RGBAFormat,
+    THREE.UnsignedByteType
+  );
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.flipY = false;
+  tex.generateMipmaps = false;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.wrapS = THREE.ClampToEdgeWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.anisotropy = 1;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createPosterCanvas(work, index, photoEntry = null, texW = 512, texH = 700) {
   const w = 512;
   const h = 700;
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
+  canvas.width = texW;
+  canvas.height = texH;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.scale(texW / w, texH / h);
 
   const theme = work.awarded
     ? POSTER_THEMES[index % 2 === 0 ? 1 : 0]
@@ -265,18 +295,20 @@ function createPosterTexture(work, index, maxAniso, photoEntry = null) {
     }
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = maxAniso;
-  tex.needsUpdate = true;
-  return tex;
+  return canvas;
 }
 
-function createLabelTexture(work, maxAniso) {
+function createPosterTexture(work, index, photoEntry = null) {
+  const canvas = createPosterCanvas(work, index, photoEntry, 512, 1024);
+  return canvasToDataTexture(canvas);
+}
+
+function createLabelTexture(work) {
   const canvas = document.createElement("canvas");
-  canvas.width = 640;
-  canvas.height = 280;
-  const ctx = canvas.getContext("2d");
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.scale(512 / 640, 256 / 280);
 
   ctx.fillStyle = PALETTE.ink;
   ctx.font = '500 44px "Newsreader", Georgia, serif';
@@ -302,18 +334,14 @@ function createLabelTexture(work, maxAniso) {
     my += 30;
   }
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = maxAniso;
-  tex.needsUpdate = true;
-  return tex;
+  return canvasToDataTexture(canvas);
 }
 
 function createWallGradientTexture(top, mid, bottom) {
   const canvas = document.createElement("canvas");
   canvas.width = 4;
   canvas.height = 256;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const g = ctx.createLinearGradient(0, 0, 0, 256);
   g.addColorStop(0, top);
   g.addColorStop(0.25, mid);
@@ -321,39 +349,35 @@ function createWallGradientTexture(top, mid, bottom) {
   g.addColorStop(1, bottom);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 4, 256);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  return canvasToDataTexture(canvas);
 }
 
 function createFloorTexture() {
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext("2d");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const g = ctx.createRadialGradient(
-    512,
-    512,
-    (512 * RIN) / R,
-    512,
-    512,
-    512
+    256,
+    256,
+    (256 * RIN) / R,
+    256,
+    256,
+    256
   );
   g.addColorStop(0, PALETTE.floorInner);
   g.addColorStop(0.55, PALETTE.floorMid);
   g.addColorStop(1, PALETTE.floorOuter);
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 1024, 1024);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  ctx.fillRect(0, 0, 512, 512);
+  return canvasToDataTexture(canvas);
 }
 
 function createLightWashTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 512;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
   ctx.save();
   ctx.translate(128, 178);
@@ -378,9 +402,7 @@ function createLightWashTexture() {
   ctx.fillStyle = m;
   ctx.fillRect(0, 0, 256, 512);
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+  return canvasToDataTexture(canvas);
 }
 
 function createCurvedWashGeometry(width, height, radius, sign) {
@@ -404,6 +426,220 @@ function loadImage(src) {
   });
 }
 
+function verifyWebGLTextures(renderer) {
+  try {
+    const gl = renderer.getContext();
+    if (!gl || gl.isContextLost()) return false;
+    const testScene = new THREE.Scene();
+    const testCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+    testCam.position.z = 1;
+    const px = new Uint8Array([
+      64, 128, 192, 255, 64, 128, 192, 255,
+      64, 128, 192, 255, 64, 128, 192, 255
+    ]);
+    const tex = new THREE.DataTexture(px, 2, 2, THREE.RGBAFormat, THREE.UnsignedByteType);
+    tex.colorSpace = THREE.NoColorSpace;
+    tex.flipY = false;
+    tex.generateMipmaps = false;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.needsUpdate = true;
+
+    const geo = new THREE.PlaneGeometry(2, 2);
+    const mat = new THREE.MeshBasicMaterial({ map: tex });
+    testScene.add(new THREE.Mesh(geo, mat));
+
+    renderer.render(testScene, testCam);
+    const out = new Uint8Array(4);
+    gl.readPixels(
+      Math.floor(gl.drawingBufferWidth / 2),
+      Math.floor(gl.drawingBufferHeight / 2),
+      1,
+      1,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      out
+    );
+
+    geo.dispose();
+    mat.dispose();
+    tex.dispose();
+
+    return (
+      Math.abs(out[0] - 64) < 24 &&
+      Math.abs(out[1] - 128) < 24 &&
+      Math.abs(out[2] - 192) < 24
+    );
+  } catch {
+    return false;
+  }
+}
+
+function createVerifiedRenderer(initialW, initialH) {
+  try {
+    const r = new THREE.WebGLRenderer({ antialias: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.setSize(initialW, initialH);
+    r.outputColorSpace = THREE.LinearSRGBColorSpace;
+    if (verifyWebGLTextures(r)) return r;
+    r.dispose();
+  } catch {
+    // Fall through to WebGL1
+  }
+
+  try {
+    const canvas = document.createElement("canvas");
+    const gl1 =
+      canvas.getContext("webgl", { antialias: true }) ||
+      canvas.getContext("experimental-webgl", { antialias: true });
+    if (gl1) {
+      const r = new THREE.WebGLRenderer({ canvas, context: gl1, antialias: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      r.setSize(initialW, initialH);
+      r.outputColorSpace = THREE.LinearSRGBColorSpace;
+      if (verifyWebGLTextures(r)) return r;
+      r.dispose();
+    }
+  } catch {
+    // Fall through to 2D fallback
+  }
+
+  return null;
+}
+
+function initFallbackGallery({
+  container,
+  works,
+  postersById,
+  onOpenWork,
+  onFocusChange
+}) {
+  let currentIdx = 0;
+  let focused = false;
+  const root = document.createElement("div");
+  root.className = "gallery-fallback";
+  const stage = document.createElement("div");
+  stage.className = "gallery-fallback-stage";
+  root.appendChild(stage);
+  container.replaceChildren(root);
+
+  let cards = [];
+
+  function sync() {
+    cards.forEach((card, i) => {
+      let diff = i - currentIdx;
+      const half = Math.floor(works.length / 2);
+      if (diff > half) diff -= works.length;
+      if (diff < -half) diff += works.length;
+      card.dataset.offset = String(diff);
+      card.classList.toggle("is-active", diff === 0);
+      card.classList.toggle("is-focused", diff === 0 && focused);
+      card.hidden = Math.abs(diff) > 2;
+    });
+    onFocusChange?.(focused ? works[currentIdx] : null);
+  }
+
+  function step(dir) {
+    focused = false;
+    currentIdx = (currentIdx + dir + works.length) % works.length;
+    sync();
+  }
+
+  function focusWorkById(id) {
+    const idx = works.findIndex((w) => w.id === id);
+    if (idx === -1) return;
+    currentIdx = idx;
+    focused = true;
+    sync();
+  }
+
+  function stepBack() {
+    if (!focused) return;
+    focused = false;
+    sync();
+  }
+
+  let dragStartX = 0;
+  let dragging = false;
+  let dragMoved = false;
+
+  root.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    dragMoved = false;
+    dragStartX = e.clientX;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    if (Math.abs(e.clientX - dragStartX) > 28) {
+      dragMoved = true;
+    }
+  });
+
+  window.addEventListener("pointerup", (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 36) {
+      step(dx < 0 ? 1 : -1);
+    }
+  });
+
+  async function build() {
+    try {
+      await Promise.race([
+        document.fonts.ready,
+        new Promise((resolve) => setTimeout(resolve, 2000))
+      ]);
+    } catch {
+      // Proceed with fallback fonts
+    }
+
+    const loadedPhotos = {};
+    await Promise.all(
+      works.map(async (w) => {
+        const cfg = postersById[w.id];
+        if (!cfg) return;
+        const spec = typeof cfg === "string" ? { src: cfg } : cfg;
+        const img = await loadImage(spec.src);
+        if (img) loadedPhotos[w.id] = { ...spec, img };
+      })
+    );
+
+    cards = works.map((work, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `gallery-fallback-card${work.awarded ? " is-awarded" : ""}`;
+      btn.setAttribute("aria-label", work.title);
+      const canvas = createPosterCanvas(work, i, loadedPhotos[work.id] || null, 512, 700);
+      btn.appendChild(canvas);
+      btn.addEventListener("click", () => {
+        if (dragMoved) return;
+        if (i === currentIdx && focused) {
+          onOpenWork?.(work);
+        } else {
+          currentIdx = i;
+          focused = true;
+          sync();
+        }
+      });
+      stage.appendChild(btn);
+      return btn;
+    });
+
+    sync();
+  }
+
+  build();
+
+  return {
+    next: () => step(1),
+    prev: () => step(-1),
+    focusWorkById,
+    stepBack
+  };
+}
+
 export function initGallery({
   container,
   works,
@@ -412,6 +648,10 @@ export function initGallery({
   onOpenWork,
   onFocusChange
 }) {
+  // All scene materials are unlit MeshBasicMaterial; disable sRGB color management
+  // so textures upload as plain RGBA8 (avoiding Android WebGL2 SRGB8_ALPHA8 black bugs)
+  THREE.ColorManagement.enabled = false;
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const getSize = () => ({
@@ -420,13 +660,11 @@ export function initGallery({
   });
 
   const initial = getSize();
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(initial.w, initial.h);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const renderer = createVerifiedRenderer(initial.w, initial.h);
+  if (!renderer) {
+    return initFallbackGallery({ container, works, postersById, onOpenWork, onFocusChange });
+  }
   container.appendChild(renderer.domElement);
-
-  const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(PALETTE.bg);
@@ -494,9 +732,9 @@ export function initGallery({
     );
 
     const posterTextures = works.map((w, i) =>
-      createPosterTexture(w, i, maxAniso, loadedPhotos[w.id] || null)
+      createPosterTexture(w, i, loadedPhotos[w.id] || null)
     );
-    const labelTextures = works.map((w) => createLabelTexture(w, maxAniso));
+    const labelTextures = works.map((w) => createLabelTexture(w));
 
     const frameMatDefault = new THREE.MeshBasicMaterial({ color: PALETTE.frame });
     const frameMatAward = new THREE.MeshBasicMaterial({ color: PALETTE.frameAward });
@@ -586,7 +824,7 @@ export function initGallery({
   function getFocusPose(item) {
     // Corridor width is R - RIN = 5.8 m; keep camera strictly inside [RIN + 0.55, R - 0.55]
     const dist = isNarrow() ? 5.15 : 5.05;
-    const y = isNarrow() ? PY - 0.18 : PY - 0.32;
+    const y = isNarrow() ? PY - 0.34 : PY - 0.32;
     if (item.wall === "outer") {
       return { th: item.angle, r: Math.max(RIN + 0.55, R - dist), yaw: Math.PI / 2, y, pitch: 0 };
     }
@@ -837,6 +1075,20 @@ export function initGallery({
   });
   io.observe(container);
 
+  let contextLost = false;
+  renderer.domElement.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    contextLost = true;
+  });
+  renderer.domElement.addEventListener("webglcontextrestored", () => {
+    contextLost = false;
+    scene.traverse((obj) => {
+      if (obj.material && obj.material.map) {
+        obj.material.map.needsUpdate = true;
+      }
+    });
+  });
+
   renderer.domElement.addEventListener("pointerdown", onPointerDown);
   renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
   container.setAttribute("tabindex", "0");
@@ -848,7 +1100,7 @@ export function initGallery({
   let lastTime = performance.now();
   function animate(now) {
     requestAnimationFrame(animate);
-    if (!visible) return;
+    if (!visible || contextLost) return;
 
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;

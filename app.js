@@ -5,7 +5,7 @@ import {
   TRANSLATIONS,
   PUBLIC_LINKS
 } from "./data.js";
-import { initGallery } from "./gallery.js?v=2";
+import { initGallery } from "./gallery.js?v=3";
 
 const INITIAL_VISIBLE_ROWS = 8;
 
