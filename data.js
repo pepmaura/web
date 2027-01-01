@@ -472,14 +472,34 @@ export const WORKS = [
     production: "Estrenada a Microteatre (Palma, 2011). Publicada per Órbita Editorial (2012) i adaptada a curtmetratge.",
     links: [
       {
+        label: "Curtmetratge Merceria",
+        description: "vimeo.com",
+        url: "https://vimeo.com/56644964/41d485d862"
+      },
+      {
         label: "Article a Núvol",
         description: "nuvol.com",
         url: "https://www.nuvol.com/teatre-i-dansa/anem-de-putes-22378"
       },
       {
-        label: "Curtmetratge Merceria",
-        description: "vimeo.com",
-        url: "https://vimeo.com/56644964/41d485d862"
+        label: "Article a VilaWeb",
+        description: "vilaweb.cat",
+        url: "https://www.vilaweb.cat/noticia/4227161/20150115/anem-putes.html"
+      },
+      {
+        label: "Estrena a Fan Cultura",
+        description: "fancultura.com",
+        url: "https://www.fancultura.com/el-microteatre-per-luxuria-du-regal-lestrena-de-merceria/"
+      },
+      {
+        label: "Fitxa del curtmetratge a Última Hora",
+        description: "ultimahora.es",
+        url: "https://www.ultimahora.es/ocio/cineclub/merceria-torna-quan-vulguis.html"
+      },
+      {
+        label: "Estrena a La Vanguardia (Mallorca Souvenir)",
+        description: "lavanguardia.com",
+        url: "https://www.lavanguardia.com/local/islas-baleares/20121203/54356931846/cinetica-produccions-estrena-este-martes-el-primer-episodio-de-mallorca-souvenir-en-el-mustang.html"
       }
     ]
   },
