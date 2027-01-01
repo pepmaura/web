@@ -213,7 +213,7 @@ export const WORKS = [
     synopsis:
       "Una professora d'història i una adolescent migrant de segona generació en un poble costaner de Mallorca confronten el mite de Medusa, El rai de la Medusa i el racisme.",
     awards: [],
-    production: "Obra per a dues intèrprets (també referida com a Serps al cap).",
+    production: "Projecte inèdit en fase de creació. Residència de dramatúrgia feta al Teatre Sans el 2026.",
     links: [
       {
         label: "Article a Cent per Cent",

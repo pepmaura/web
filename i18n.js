@@ -477,7 +477,7 @@ const WORKS_I18N = {
       format: "Drama",
       synopsis:
         "Una profesora de historia y una adolescente migrante de segunda generación en un pueblo costero de Mallorca confrontan el mito de Medusa, La balsa de la Medusa y el racismo.",
-      production: "Obra para dos intérpretes (también referida como Serps al cap).",
+      production: "Proyecto inédito en fase de creación. Residencia de dramaturgia realizada en el Teatre Sans en 2026.",
       linkLabels: ["Artículo en Cent per Cent"]
     },
     "cavalls-sota-larena": {
@@ -716,7 +716,7 @@ const WORKS_I18N = {
       format: "Drama",
       synopsis:
         "A history teacher and a second-generation migrant teenager in a coastal town in Mallorca confront the myth of Medusa, The Raft of the Medusa, and racism.",
-      production: "Play for two performers (also referred to as Serps al cap).",
+      production: "Unpublished project in development. Playwriting residency at Teatre Sans in 2026.",
       linkLabels: ["Article in Cent per Cent"]
     },
     "cavalls-sota-larena": {
