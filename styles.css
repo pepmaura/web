@@ -699,7 +699,6 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem 1.75rem;
   padding-block: 2rem 3.5rem;
-  border-block-end: 1px solid var(--line);
 }
 
 .recent-item {
@@ -740,51 +739,96 @@ h3 {
 
 /* Spotlight Plate: L'arquitecte */
 
+.spotlight-band {
+  inline-size: 100%;
+  background: linear-gradient(90deg, #030509 0%, #070c16 58%, #0e1a30 100%);
+  color: var(--stage-ink);
+  overflow: clip;
+}
+
 .spotlight {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  align-items: center;
-  padding-block: 3.75rem;
-  border-block-end: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  align-items: stretch;
+  inline-size: 100%;
+  max-inline-size: 112rem;
+  margin-inline: auto;
 }
 
 .spotlight-media {
+  position: relative;
   overflow: clip;
-  border-radius: 0.125rem;
-  aspect-ratio: 16 / 9.4;
-  background-color: var(--stage);
+  min-block-size: clamp(22rem, 32vw, 34rem);
+  background-color: #030509;
+}
+
+.spotlight-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 88%, #070c16 100%);
+  pointer-events: none;
+}
+
+@media (min-width: 112.5rem) {
+  .spotlight-media::after {
+    background:
+      linear-gradient(90deg, #030509 0%, transparent 8%),
+      linear-gradient(90deg, transparent 88%, #070c16 100%);
+  }
 }
 
 .spotlight-img {
   inline-size: 100%;
-  block-size: 112%;
+  block-size: 108%;
   object-fit: cover;
   object-position: 50% 22%;
-  transform: translateY(-4%);
+  transform: translateY(-3%);
   will-change: transform;
 }
 
 .spotlight-copy {
   display: grid;
-  gap: 0.875rem;
+  align-content: center;
+  gap: 0.9375rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  padding-inline: clamp(1.75rem, 4vw, 3.75rem) clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.spotlight-copy > * {
+  max-inline-size: 32rem;
+}
+
+.spotlight-copy .mono-meta {
+  color: var(--stage-muted);
 }
 
 .spotlight-copy h3 {
-  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
   letter-spacing: -0.025em;
+  color: var(--stage-ink);
 }
 
 .spotlight-copy p {
   font-size: 1rem;
-  line-height: 1.6;
-  color: var(--ink);
+  line-height: 1.62;
+  color: rgba(242, 246, 251, 0.92);
   text-wrap: pretty;
 }
 
 .spotlight-meta {
-  color: var(--muted) !important;
+  color: var(--stage-muted) !important;
   font-size: 0.9375rem !important;
+}
+
+.spotlight-copy .text-action {
+  color: var(--stage-ink);
+  border-block-end-color: var(--stage-muted);
+}
+
+.spotlight-copy .text-action:hover {
+  color: #ffffff;
+  border-block-end-color: var(--stage-ink);
 }
 
 .text-action {
@@ -1414,6 +1458,19 @@ h3 {
   .press-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spotlight-media {
+    min-block-size: 0;
+    aspect-ratio: 1317 / 931;
+  }
+
+  .spotlight-media::after {
+    background: linear-gradient(180deg, transparent 74%, #070c16 100%);
+  }
+
+  .spotlight-copy {
+    padding: 2rem var(--gutter) 2.75rem;
   }
 
   .timeline-item,
