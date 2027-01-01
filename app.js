@@ -4,7 +4,7 @@ import {
   PRESS_QUOTES,
   TRANSLATIONS,
   PUBLIC_LINKS
-} from "./data.js?v=4";
+} from "./data.js?v=5";
 import { initGallery } from "./gallery.js?v=3";
 
 const INITIAL_VISIBLE_ROWS = 8;

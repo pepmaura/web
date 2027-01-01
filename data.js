@@ -321,6 +321,11 @@ export const WORKS = [
         label: "Fitxa d'espectacle a Última Hora",
         description: "ultimahora.es",
         url: "https://www.ultimahora.es/ocio/teatro/hamlet-party.html"
+      },
+      {
+        label: "Article a Núvol (juny de 2014)",
+        description: "nuvol.com",
+        url: "https://www.nuvol.com/teatre-i-dansa/hamlet-party-a-can-alcover-17295"
       }
     ]
   },
@@ -356,6 +361,11 @@ export const WORKS = [
         url: "https://www.salabeckett.cat/espectacle/victor-i-el-monstre/"
       },
       {
+        label: "Article a Núvol",
+        description: "nuvol.com",
+        url: "https://www.nuvol.com/teatre-i-dansa/josep-r-cerda-porta-el-terror-a-la-sala-beckett-11503"
+      },
+      {
         label: "Fitxa a Zazurca Artes Escénicas",
         description: "zazurca.eu",
         url: "https://zazurca.eu/victor-y-el-monstruo/"
@@ -369,6 +379,36 @@ export const WORKS = [
         label: "Fitxa a Redescena",
         description: "redescena.net",
         url: "https://www.redescena.net/espectaculo/35963/victor-y-el-monstruo-victor-i-el-monstre-victor-and-the-monster-frankenstein/"
+      }
+    ]
+  },
+  {
+    id: "imitacio-del-foc",
+    title: "Imitació del foc",
+    year: "2013",
+    category: "direccio",
+    awarded: false,
+    format: "Poesia, música i dansa",
+    synopsis:
+      "Relectura escènica contemporània del poemari homònim de Bartomeu Rosselló-Pòrcel en el centenari del seu naixement. Combinant música, dansa i spoken word, dos personatges dialoguen a través dels versos de «Fira encesa», «Rosa secreta» i «Arbre de flames» sobre la música original de Jaume Manresa.",
+    awards: [],
+    production:
+      "Presentada a la Casa del Lector – Matadero Madrid (4 d'octubre de 2013, 35 min), organitzada per l'Institut d'Estudis Baleàrics en col·laboració amb Casa del Lector. Dramatúrgia: Josep R. Cerdà i Mar Pla. Direcció: Josep R. Cerdà. Intèrprets: Miquel Àngel Torrens i Aina Pascual Silva. Música original: Jaume Manresa. Espai escènic: Assumpta Capellà. Part de l'espectacle va formar part del documental «Flames a la fosca» (3Cat / Quindrop Produccions, 2016), retrat sobre la vida i l'obra de Bartomeu Rosselló-Pòrcel.",
+    links: [
+      {
+        label: "Fitxa a Matadero Madrid",
+        description: "mataderomadrid.org",
+        url: "https://www.mataderomadrid.org/programacion/imitacio-del-foc"
+      },
+      {
+        label: "Article «Paraules que cremen» a Núvol",
+        description: "nuvol.com",
+        url: "https://www.nuvol.com/llibres/paraules-que-cremen-26591"
+      },
+      {
+        label: "Documental «Flames a la fosca»",
+        description: "3cat.cat",
+        url: "https://www.3cat.cat/3cat/flames-a-la-fosca/video/5597892/"
       }
     ]
   },
