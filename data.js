@@ -274,7 +274,7 @@ export const WORKS = [
     format: "Teatre",
     synopsis: "Obra estrenada al Festival Jardí desolat de Palma i publicada per Órbita Editorial.",
     awards: [],
-    production: "Estrena al Festival Jardí desolat (2015). Publicada per Órbita Editorial (2015).",
+    production: "Autors: Josep R. Cerdà i Josep Antoni Pèrez de Mendiola. Estrena al Festival Jardí desolat (2015). Publicada per Órbita Editorial (2015).",
     links: [
       {
         label: "Fitxa a Última Hora",

@@ -502,7 +502,7 @@ const WORKS_I18N = {
       format: "Teatro",
       synopsis:
         "Obra estrenada en el Festival Jardí desolat de Palma y publicada por Órbita Editorial.",
-      production: "Estreno en el Festival Jardí desolat (2015). Publicada por Órbita Editorial (2015).",
+      production: "Autores: Josep R. Cerdà y Josep Antoni Pèrez de Mendiola. Estreno en el Festival Jardí desolat (2015). Publicada por Órbita Editorial (2015).",
       linkLabels: [
         "Ficha en Última Hora",
         "Estreno en la Finca Galatzó",
@@ -742,7 +742,7 @@ const WORKS_I18N = {
       format: "Theatre",
       synopsis:
         "Play premiered at Festival Jardí desolat in Palma and published by Órbita Editorial.",
-      production: "Premiered at Festival Jardí desolat (2015). Published by Órbita Editorial (2015).",
+      production: "Authors: Josep R. Cerdà and Josep Antoni Pèrez de Mendiola. Premiered at Festival Jardí desolat (2015). Published by Órbita Editorial (2015).",
       linkLabels: [
         "Listing in Última Hora",
         "Premiere at Finca Galatzó",
