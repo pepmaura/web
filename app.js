@@ -12,7 +12,7 @@ import {
   localizeTimeline,
   localizePress,
   localizePublicLinks
-} from "./i18n.js?v=12";
+} from "./i18n.js?v=13";
 import { initGallery } from "./gallery.js?v=9";
 
 const INITIAL_VISIBLE_ROWS = 8;

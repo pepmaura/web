@@ -419,62 +419,6 @@ h3 {
   color: var(--stage-ink);
 }
 
-/* 2. Cobalt Documentary Plate */
-
-.plate-band {
-  position: relative;
-  background-color: var(--stage);
-  color: var(--stage-ink);
-  overflow: clip;
-}
-
-.plate-frame {
-  position: relative;
-  aspect-ratio: 16 / 8.2;
-  max-block-size: 72vh;
-  inline-size: 100%;
-  overflow: clip;
-}
-
-.plate-img {
-  inline-size: 100%;
-  block-size: 118%;
-  object-fit: cover;
-  object-position: 50% 22%;
-  transform: translateY(-6%);
-  will-change: transform;
-}
-
-.plate-fade-top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  block-size: 24%;
-  background: linear-gradient(180deg, #14213d 0%, rgba(20, 33, 61, 0) 100%);
-  pointer-events: none;
-}
-
-.plate-fade-bottom {
-  position: absolute;
-  inset: auto 0 0 0;
-  block-size: 28%;
-  background: linear-gradient(0deg, #14213d 0%, rgba(20, 33, 61, 0) 100%);
-  pointer-events: none;
-}
-
-.plate-caption-wrap {
-  padding-block: 1rem 1.75rem;
-}
-
-.plate-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  font-size: 0.9375rem;
-  border-block-start: 1px solid var(--stage-line);
-  padding-block-start: 0.875rem;
-}
-
 /* General Bands */
 
 .band {

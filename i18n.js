@@ -40,12 +40,6 @@ export const UI_STRINGS = {
       fact4Dt: "Dedicació actual",
       fact4Dd: "Comunicació a l'EASIB i docència"
     },
-    plate: {
-      sectionLabel: "Escena de L'arquitecte",
-      imgAlt: "Els quatre intèrprets de L'arquitecte al vestíbul d'ascensors de marbre",
-      title: "L'arquitecte",
-      caption: "Produccions de Ferro, Teatre del Mar (Palma, 2025). Fotografia: Xisco Alario"
-    },
     gallery: {
       heading: "Darrers projectes",
       controlsLabel: "Navegació de la galeria",
@@ -167,12 +161,6 @@ export const UI_STRINGS = {
       fact4Dt: "Dedicación actual",
       fact4Dd: "Comunicación en la EASIB y docencia"
     },
-    plate: {
-      sectionLabel: "Escena de El arquitecto",
-      imgAlt: "Los cuatro intérpretes de El arquitecto en el vestíbulo de ascensores de mármol",
-      title: "El arquitecto",
-      caption: "Produccions de Ferro, Teatre del Mar (Palma, 2025). Fotografía: Xisco Alario"
-    },
     gallery: {
       heading: "Últimos proyectos",
       controlsLabel: "Navegación de la galería",
@@ -293,12 +281,6 @@ export const UI_STRINGS = {
       fact3DdHtml: "<em>The Architect</em> (Teatre del Mar, 2025)",
       fact4Dt: "Current role",
       fact4Dd: "Communications at EASIB & teaching"
-    },
-    plate: {
-      sectionLabel: "Scene from The Architect",
-      imgAlt: "The four performers of The Architect in the marble elevator lobby",
-      title: "The Architect",
-      caption: "Produccions de Ferro, Teatre del Mar (Palma, 2025). Photography: Xisco Alario"
     },
     gallery: {
       heading: "Recent projects",
