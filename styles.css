@@ -1445,11 +1445,18 @@ h3 {
 
   .work-row-btn {
     grid-template-columns: 5.5rem minmax(0, 1fr) 1.25rem;
+    gap: 0.2rem 1rem;
+    align-items: baseline;
+    padding-block: 0.75rem;
   }
 
   .row-format,
   .award-badge {
     grid-column: 2;
+  }
+
+  .award-badge:empty {
+    display: none;
   }
 
   .row-arrow {
@@ -1508,8 +1515,58 @@ h3 {
     gap: 0.875rem;
   }
 
+  .work-row-btn {
+    grid-template-columns: auto minmax(0, 1fr) 1.25rem;
+    gap: 0.15rem 0.4rem;
+    align-items: baseline;
+    padding-block: 0.65rem;
+  }
+
+  .work-row-btn .row-title {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .work-row-btn .mono-meta {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .work-row-btn .row-format {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .work-row-btn .row-format::before {
+    content: "·";
+    margin-inline-end: 0.4rem;
+    color: var(--muted);
+  }
+
+  .work-row-btn .award-badge {
+    grid-column: 1 / 3;
+    grid-row: 3;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    margin-block-start: 0.05rem;
+  }
+
+  .work-row-btn .row-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
   .links-list a {
     grid-template-columns: minmax(0, 1fr) 1.25rem;
+    gap: 0.15rem 0.75rem;
+    padding-block: 0.7rem;
   }
 
   .links-desc {
@@ -1518,7 +1575,8 @@ h3 {
 
   .links-list .row-arrow {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
   }
 }
 
