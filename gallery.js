@@ -514,6 +514,9 @@ function initFallbackGallery({
   onOpenWork,
   onFocusChange
 }) {
+  let currentWorks = works;
+  let loadedPhotos = {};
+  let built = false;
   let currentIdx = 0;
   let focused = false;
   const root = document.createElement("div");
@@ -528,25 +531,25 @@ function initFallbackGallery({
   function sync() {
     cards.forEach((card, i) => {
       let diff = i - currentIdx;
-      const half = Math.floor(works.length / 2);
-      if (diff > half) diff -= works.length;
-      if (diff < -half) diff += works.length;
+      const half = Math.floor(currentWorks.length / 2);
+      if (diff > half) diff -= currentWorks.length;
+      if (diff < -half) diff += currentWorks.length;
       card.dataset.offset = String(diff);
       card.classList.toggle("is-active", diff === 0);
       card.classList.toggle("is-focused", diff === 0 && focused);
       card.hidden = Math.abs(diff) > 2;
     });
-    onFocusChange?.(focused ? works[currentIdx] : null);
+    onFocusChange?.(focused ? currentWorks[currentIdx] : null);
   }
 
   function step(dir) {
     focused = false;
-    currentIdx = (currentIdx + dir + works.length) % works.length;
+    currentIdx = (currentIdx + dir + currentWorks.length) % currentWorks.length;
     sync();
   }
 
   function focusWorkById(id) {
-    const idx = works.findIndex((w) => w.id === id);
+    const idx = currentWorks.findIndex((w) => w.id === id);
     if (idx === -1) return;
     currentIdx = idx;
     focused = true;
@@ -557,6 +560,40 @@ function initFallbackGallery({
     if (!focused) return;
     focused = false;
     sync();
+  }
+
+  function renderCards() {
+    stage.innerHTML = "";
+    cards = currentWorks.map((work, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `gallery-fallback-card${work.awarded ? " is-awarded" : ""}`;
+      btn.setAttribute("aria-label", work.title);
+      const canvas = createPosterCanvas(work, i, loadedPhotos[work.id] || null, 512, 700);
+      btn.appendChild(canvas);
+      btn.addEventListener("click", () => {
+        if (dragMoved) return;
+        if (i === currentIdx && focused) {
+          onOpenWork?.(currentWorks[i]);
+        } else {
+          currentIdx = i;
+          focused = true;
+          sync();
+        }
+      });
+      stage.appendChild(btn);
+      return btn;
+    });
+    sync();
+  }
+
+  function setWorks(newWorks) {
+    currentWorks = newWorks;
+    if (built) renderCards();
+  }
+
+  function setAriaLabel(label) {
+    container.setAttribute("aria-label", label);
   }
 
   let dragStartX = 0;
@@ -595,9 +632,8 @@ function initFallbackGallery({
       // Proceed with fallback fonts
     }
 
-    const loadedPhotos = {};
     await Promise.all(
-      works.map(async (w) => {
+      currentWorks.map(async (w) => {
         const cfg = postersById[w.id];
         if (!cfg) return;
         const spec = typeof cfg === "string" ? { src: cfg } : cfg;
@@ -606,28 +642,8 @@ function initFallbackGallery({
       })
     );
 
-    cards = works.map((work, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `gallery-fallback-card${work.awarded ? " is-awarded" : ""}`;
-      btn.setAttribute("aria-label", work.title);
-      const canvas = createPosterCanvas(work, i, loadedPhotos[work.id] || null, 512, 700);
-      btn.appendChild(canvas);
-      btn.addEventListener("click", () => {
-        if (dragMoved) return;
-        if (i === currentIdx && focused) {
-          onOpenWork?.(work);
-        } else {
-          currentIdx = i;
-          focused = true;
-          sync();
-        }
-      });
-      stage.appendChild(btn);
-      return btn;
-    });
-
-    sync();
+    built = true;
+    renderCards();
   }
 
   build();
@@ -636,7 +652,9 @@ function initFallbackGallery({
     next: () => step(1),
     prev: () => step(-1),
     focusWorkById,
-    stepBack
+    stepBack,
+    setWorks,
+    setAriaLabel
   };
 }
 
@@ -718,11 +736,16 @@ export function initGallery({
   const innerWashGeo = createCurvedWashGeometry(PW * 1.72, PH * 1.56, RIN + 0.02, -1);
 
   const hitMeshes = [];
+  let currentWorks = works;
+  let loadedPhotos = {};
+  let posterTextures = [];
+  let labelTextures = [];
+  const slotEntries = [];
+  let postersBuilt = false;
 
   async function buildPosters() {
-    const loadedPhotos = {};
     await Promise.all(
-      works.map(async (w) => {
+      currentWorks.map(async (w) => {
         const cfg = postersById[w.id];
         if (!cfg) return;
         const spec = typeof cfg === "string" ? { src: cfg } : cfg;
@@ -731,10 +754,10 @@ export function initGallery({
       })
     );
 
-    const posterTextures = works.map((w, i) =>
+    posterTextures = currentWorks.map((w, i) =>
       createPosterTexture(w, i, loadedPhotos[w.id] || null)
     );
-    const labelTextures = works.map((w) => createLabelTexture(w));
+    labelTextures = currentWorks.map((w) => createLabelTexture(w));
 
     const frameMatDefault = new THREE.MeshBasicMaterial({ color: PALETTE.frame });
     const frameMatAward = new THREE.MeshBasicMaterial({ color: PALETTE.frameAward });
@@ -743,7 +766,7 @@ export function initGallery({
     const labelGeo = new THREE.PlaneGeometry(1.9, 1.9 * (280 / 640));
 
     function addFrame(angle, wall, workIdx) {
-      const work = works[workIdx];
+      const work = currentWorks[workIdx];
       const group = new THREE.Group();
       const radius = wall === "outer" ? R - 0.02 : RIN + 0.02;
       group.position.set(radius * Math.cos(angle), 0, radius * Math.sin(angle));
@@ -789,18 +812,53 @@ export function initGallery({
       label.position.set(-PW / 2 + 0.95, PY - PH / 2 - 0.56, 0.024);
       group.add(label);
 
+      slotEntries.push({ poster, label, workIdx });
       scene.add(group);
     }
 
     for (let s = 0; s < OUTER_SLOTS; s++) {
       const angle = (s * Math.PI * 2) / OUTER_SLOTS;
-      addFrame(angle, "outer", s % works.length);
+      addFrame(angle, "outer", s % currentWorks.length);
     }
 
     for (let k = 0; k < INNER_SLOTS; k++) {
       const angle = ((k + 0.5) * Math.PI * 2) / INNER_SLOTS;
-      addFrame(angle, "inner", (k + 2) % works.length);
+      addFrame(angle, "inner", (k + 2) % currentWorks.length);
     }
+    postersBuilt = true;
+  }
+
+  function setWorks(newWorks) {
+    currentWorks = newWorks;
+    if (!postersBuilt) return;
+
+    const oldPosters = posterTextures;
+    const oldLabels = labelTextures;
+    posterTextures = currentWorks.map((w, i) =>
+      createPosterTexture(w, i, loadedPhotos[w.id] || null)
+    );
+    labelTextures = currentWorks.map((w) => createLabelTexture(w));
+
+    for (const entry of slotEntries) {
+      const w = currentWorks[entry.workIdx];
+      entry.poster.material.map = posterTextures[entry.workIdx];
+      entry.poster.material.needsUpdate = true;
+      entry.poster.userData.work = w;
+      entry.label.material.map = labelTextures[entry.workIdx];
+      entry.label.material.needsUpdate = true;
+    }
+
+    for (const t of oldPosters) t.dispose();
+    for (const t of oldLabels) t.dispose();
+
+    if (focusedItem) {
+      focusedItem.work = currentWorks[focusedItem.workIdx];
+      onFocusChange?.(focusedItem.work);
+    }
+  }
+
+  function setAriaLabel(label) {
+    container.setAttribute("aria-label", label);
   }
 
   const isTouch = window.matchMedia("(pointer: coarse)").matches;
@@ -1164,6 +1222,8 @@ export function initGallery({
     next: () => stepSlot(1),
     prev: () => stepSlot(-1),
     focusWorkById,
-    stepBack
+    stepBack,
+    setWorks,
+    setAriaLabel
   };
 }

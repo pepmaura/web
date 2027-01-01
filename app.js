@@ -4,10 +4,19 @@ import {
   PRESS_QUOTES,
   TRANSLATIONS,
   PUBLIC_LINKS
-} from "./data.js?v=8";
-import { initGallery } from "./gallery.js?v=3";
+} from "./data.js?v=9";
+import {
+  SUPPORTED_LANGS,
+  UI_STRINGS,
+  localizeWorks,
+  localizeTimeline,
+  localizePress,
+  localizePublicLinks
+} from "./i18n.js?v=9";
+import { initGallery } from "./gallery.js?v=9";
 
 const INITIAL_VISIBLE_ROWS = 8;
+const LANG_STORAGE_KEY = "pepcerda-lang";
 
 const WORK_MEDIA = {
   "la-segona-linia": { src: "assets/obres/la-segona-linia.webp", fit: "contain" },
@@ -31,9 +40,32 @@ const RECENT_PROJECT_IDS = [
   "victor-i-el-monstre"
 ];
 
+function getInitialLang() {
+  const params = new URLSearchParams(window.location.search);
+  const fromUrl = params.get("lang");
+  if (SUPPORTED_LANGS.includes(fromUrl)) return fromUrl;
+  try {
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (SUPPORTED_LANGS.includes(stored)) return stored;
+  } catch {
+    // Ignore storage access restrictions
+  }
+  return "ca";
+}
+
+function getInitialFilter() {
+  const params = new URLSearchParams(window.location.search);
+  const f = params.get("filtre");
+  const valid = ["totes", "dramaturgia", "direccio", "premiades"];
+  return valid.includes(f) ? f : "totes";
+}
+
 const state = {
+  lang: getInitialLang(),
   filter: getInitialFilter(),
-  expanded: false
+  expanded: false,
+  focusedWorkId: null,
+  openWorkId: null
 };
 
 const siteHeader = document.getElementById("site-header");
@@ -43,6 +75,8 @@ const workList = document.getElementById("work-list");
 const toggleMoreBtn = document.getElementById("toggle-more");
 const openArchitectBtn = document.getElementById("open-architect");
 const filterTabs = [...document.querySelectorAll('.filter-bar [role="tab"]')];
+const langButtons = [...document.querySelectorAll(".lang-switch [data-lang]")];
+const metaDescriptionEl = document.querySelector('meta[name="description"]');
 
 const dialog = document.getElementById("work-dialog");
 const dialogClose = document.getElementById("dialog-close");
@@ -61,20 +95,31 @@ const mobileMenu = document.getElementById("mobile-menu");
 const dialogImageWrap = document.getElementById("dialog-image-wrap");
 const dialogImage = document.getElementById("dialog-image");
 
-const recentWorks = RECENT_PROJECT_IDS
-  .map((id) => WORKS.find((w) => w.id === id))
-  .filter(Boolean);
+function getLocalizedWorks() {
+  return localizeWorks(WORKS, state.lang);
+}
 
-function getInitialFilter() {
-  const params = new URLSearchParams(window.location.search);
-  const f = params.get("filtre");
-  const valid = ["totes", "dramaturgia", "direccio", "premiades"];
-  return valid.includes(f) ? f : "totes";
+function getRecentWorks() {
+  const localized = getLocalizedWorks();
+  return RECENT_PROJECT_IDS.map((id) => localized.find((w) => w.id === id)).filter(Boolean);
+}
+
+function getUI() {
+  return UI_STRINGS[state.lang] || UI_STRINGS.ca;
+}
+
+function resolveKey(obj, path) {
+  return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), obj);
 }
 
 function syncUrl() {
   const url = new URL(window.location.href);
   url.searchParams.delete("vista");
+  if (state.lang === "ca") {
+    url.searchParams.delete("lang");
+  } else {
+    url.searchParams.set("lang", state.lang);
+  }
   if (state.filter === "totes") {
     url.searchParams.delete("filtre");
   } else {
@@ -83,21 +128,69 @@ function syncUrl() {
   window.history.replaceState({}, "", url);
 }
 
-function getFilteredWorks() {
-  switch (state.filter) {
-    case "dramaturgia":
-      return WORKS.filter((w) => w.category === "dramaturgia");
-    case "direccio":
-      return WORKS.filter((w) => w.category === "direccio");
-    case "premiades":
-      return WORKS.filter((w) => w.awarded);
-    default:
-      return WORKS;
+function applyStaticTranslations() {
+  const t = getUI();
+  document.documentElement.lang = state.lang;
+  document.title = t.pageTitle;
+  if (metaDescriptionEl) {
+    metaDescriptionEl.setAttribute("content", t.metaDescription);
+  }
+
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    const val = resolveKey(t, el.dataset.i18n);
+    if (typeof val === "string") el.textContent = val;
+  }
+
+  for (const el of document.querySelectorAll("[data-i18n-html]")) {
+    const val = resolveKey(t, el.dataset.i18nHtml);
+    if (typeof val === "string") el.innerHTML = val;
+  }
+
+  for (const el of document.querySelectorAll("[data-i18n-aria]")) {
+    const val = resolveKey(t, el.dataset.i18nAria);
+    if (typeof val === "string") el.setAttribute("aria-label", val);
+  }
+
+  for (const el of document.querySelectorAll("[data-i18n-alt]")) {
+    const val = resolveKey(t, el.dataset.i18nAlt);
+    if (typeof val === "string") el.setAttribute("alt", val);
+  }
+
+  for (const btn of langButtons) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
   }
 }
 
-function openWorkDialog(work) {
+function updateGalleryHint() {
+  if (!galleryHint) return;
+  const t = getUI();
+  if (state.focusedWorkId) {
+    const work = getLocalizedWorks().find((w) => w.id === state.focusedWorkId);
+    if (work) {
+      galleryHint.textContent = t.gallery.hintFocused(work.title);
+      return;
+    }
+  }
+  galleryHint.textContent = t.gallery.hintDefault;
+}
+
+function getFilteredWorks() {
+  const works = getLocalizedWorks();
+  switch (state.filter) {
+    case "dramaturgia":
+      return works.filter((w) => w.category === "dramaturgia");
+    case "direccio":
+      return works.filter((w) => w.category === "direccio");
+    case "premiades":
+      return works.filter((w) => w.awarded);
+    default:
+      return works;
+  }
+}
+
+function populateWorkDialog(work) {
   if (!work) return;
+  state.openWorkId = work.id;
   dialogYear.textContent = work.year;
   dialogTitle.textContent = work.title;
   dialogSynopsis.textContent = work.synopsis;
@@ -171,13 +264,20 @@ function openWorkDialog(work) {
   } else {
     dialogLinksSection.hidden = true;
   }
+}
 
-  dialog.showModal();
+function openWorkDialog(work) {
+  if (!work) return;
+  const localized = getLocalizedWorks().find((w) => w.id === work.id) || work;
+  populateWorkDialog(localized);
+  if (!dialog.open) {
+    dialog.showModal();
+  }
 }
 
 function renderRecentIndex(galleryApi) {
   recentIndex.innerHTML = "";
-  for (const work of recentWorks) {
+  for (const work of getRecentWorks()) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "recent-item";
@@ -213,6 +313,7 @@ function renderRecentIndex(galleryApi) {
 }
 
 function renderRepertory() {
+  const t = getUI();
   for (const tab of filterTabs) {
     const selected = tab.dataset.filter === state.filter;
     tab.setAttribute("aria-selected", String(selected));
@@ -260,7 +361,7 @@ function renderRepertory() {
 
   if (filtered.length > INITIAL_VISIBLE_ROWS) {
     toggleMoreBtn.hidden = false;
-    toggleMoreBtn.textContent = state.expanded ? "Mostra'n menys" : "Mostra'n més";
+    toggleMoreBtn.textContent = state.expanded ? t.repertory.showLess : t.repertory.showMore;
   } else {
     toggleMoreBtn.hidden = true;
   }
@@ -269,7 +370,7 @@ function renderRepertory() {
 function renderTimeline() {
   const list = document.getElementById("timeline-list");
   list.innerHTML = "";
-  for (const item of TIMELINE) {
+  for (const item of localizeTimeline(TIMELINE, state.lang)) {
     const li = document.createElement("li");
     li.className = "timeline-item";
 
@@ -293,12 +394,14 @@ function renderTimeline() {
 function renderPress() {
   const grid = document.getElementById("press-grid");
   grid.innerHTML = "";
-  for (const item of PRESS_QUOTES) {
+  const openQuote = state.lang === "en" ? "“" : "«";
+  const closeQuote = state.lang === "en" ? "”" : "»";
+  for (const item of localizePress(PRESS_QUOTES, state.lang)) {
     const figure = document.createElement("figure");
     figure.className = "press-card";
 
     const blockquote = document.createElement("blockquote");
-    blockquote.textContent = `«${item.quote}»`;
+    blockquote.textContent = `${openQuote}${item.quote}${closeQuote}`;
 
     const caption = document.createElement("figcaption");
     caption.className = "press-meta";
@@ -322,6 +425,7 @@ function renderPress() {
 function renderTranslations() {
   const list = document.getElementById("translations-list");
   if (!list) return;
+  const langNames = getUI().traduccions.langNames;
   list.innerHTML = "";
   for (const item of TRANSLATIONS) {
     const li = document.createElement("li");
@@ -333,7 +437,7 @@ function renderTranslations() {
 
     const lang = document.createElement("span");
     lang.className = "mono-meta";
-    lang.textContent = item.language;
+    lang.textContent = langNames[item.language] || item.language;
 
     const title = document.createElement("em");
     title.className = "translation-title";
@@ -351,7 +455,7 @@ function renderTranslations() {
 function renderLinks() {
   const list = document.getElementById("links-list");
   list.innerHTML = "";
-  for (const item of PUBLIC_LINKS) {
+  for (const item of localizePublicLinks(PUBLIC_LINKS, state.lang)) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = item.url;
@@ -414,7 +518,55 @@ function setupScrollDepth() {
   update();
 }
 
+// Initialize 3D embedded gallery for the recent projects
+const galleryApi = initGallery({
+  container: document.getElementById("gallery-canvas"),
+  works: getRecentWorks(),
+  postersById: WORK_MEDIA,
+  pillEl: document.getElementById("gallery-pill"),
+  onOpenWork: (work) => openWorkDialog(work),
+  onFocusChange: (work) => {
+    state.focusedWorkId = work ? work.id : null;
+    updateGalleryHint();
+  }
+});
+
+function renderAll(updateGallery = false) {
+  applyStaticTranslations();
+  renderRecentIndex(galleryApi);
+  renderRepertory();
+  renderTimeline();
+  renderPress();
+  renderTranslations();
+  renderLinks();
+  galleryApi.setAriaLabel?.(getUI().gallery.canvasAriaLabel);
+  if (updateGallery) {
+    galleryApi.setWorks?.(getRecentWorks());
+  }
+  updateGalleryHint();
+  if (dialog.open && state.openWorkId) {
+    const currentWork = getLocalizedWorks().find((w) => w.id === state.openWorkId);
+    if (currentWork) populateWorkDialog(currentWork);
+  }
+}
+
+function setLanguage(lang) {
+  if (!SUPPORTED_LANGS.includes(lang) || lang === state.lang) return;
+  state.lang = lang;
+  try {
+    window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage errors
+  }
+  syncUrl();
+  renderAll(true);
+}
+
 // Events
+for (const btn of langButtons) {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+}
+
 for (const tab of filterTabs) {
   tab.addEventListener("click", () => {
     state.filter = tab.dataset.filter;
@@ -430,7 +582,8 @@ toggleMoreBtn.addEventListener("click", () => {
 });
 
 openArchitectBtn?.addEventListener("click", () => {
-  openWorkDialog(WORKS.find((w) => w.id === "larquitecte"));
+  const architect = getLocalizedWorks().find((w) => w.id === "larquitecte");
+  openWorkDialog(architect);
 });
 
 dialogClose.addEventListener("click", () => dialog.close());
@@ -438,6 +591,9 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) {
     dialog.close();
   }
+});
+dialog.addEventListener("close", () => {
+  state.openWorkId = null;
 });
 
 for (const link of mobileMenu.querySelectorAll("a")) {
@@ -447,21 +603,6 @@ for (const link of mobileMenu.querySelectorAll("a")) {
     }
   });
 }
-
-// Initialize 3D embedded gallery for the 6 recent projects
-const galleryApi = initGallery({
-  container: document.getElementById("gallery-canvas"),
-  works: recentWorks,
-  postersById: WORK_MEDIA,
-  pillEl: document.getElementById("gallery-pill"),
-  onOpenWork: (work) => openWorkDialog(work),
-  onFocusChange: (work) => {
-    if (!galleryHint) return;
-    galleryHint.textContent = work
-      ? `${work.title} — Clica el cartell per obrir la fitxa.`
-      : "La sala avança sola. Passa el ratolí pels costats o clica un cartell per apropar-t'hi.";
-  }
-});
 
 document.getElementById("gallery-prev").addEventListener("click", () => galleryApi.prev());
 document.getElementById("gallery-next").addEventListener("click", () => galleryApi.next());
@@ -473,10 +614,5 @@ if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) 
   heroVideo.pause();
 }
 
-renderRecentIndex(galleryApi);
-renderRepertory();
-renderTimeline();
-renderPress();
-renderTranslations();
-renderLinks();
+renderAll(false);
 setupScrollDepth();

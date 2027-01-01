@@ -21,45 +21,55 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header id="site-header" class="site-header">
     <div class="container header-inner">
       <a href="#inici" class="brand">Josep R. Cerdà</a>
 
-      <nav class="main-nav" aria-label="Navegació principal">
-        <a href="#obra">Obra</a>
-        <a href="#poetica">Poètica</a>
-        <a href="#trajectoria">Trajectòria</a>
-        <a href="#premsa">Premsa</a>
-        <a href="#traduccions">Traduccions</a>
-        <a href="#contacte">Contacte</a>
+      <nav class="main-nav" aria-label="Navegació principal" data-i18n-aria="navLabel">
+        <a href="#obra" data-i18n="nav.obra">Obra</a>
+        <a href="#poetica" data-i18n="nav.poetica">Poètica</a>
+        <a href="#trajectoria" data-i18n="nav.trajectoria">Trajectòria</a>
+        <a href="#premsa" data-i18n="nav.premsa">Premsa</a>
+        <a href="#traduccions" data-i18n="nav.traduccions">Traduccions</a>
+        <a href="#contacte" data-i18n="nav.contacte">Contacte</a>
       </nav>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        popovertarget="mobile-menu"
-        aria-label="Obre el menú"
-      >
-        Menú
-      </button>
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Canvia l'idioma" data-i18n-aria="langSwitchLabel">
+          <button type="button" data-lang="ca" lang="ca" aria-pressed="true">CA</button>
+          <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          popovertarget="mobile-menu"
+          aria-label="Obre el menú"
+          data-i18n="menuLabel"
+          data-i18n-aria="menuAriaLabel"
+        >
+          Menú
+        </button>
+      </div>
     </div>
 
-    <nav id="mobile-menu" class="mobile-menu" popover aria-label="Navegació mòbil">
-      <a href="#obra">Obra</a>
-      <a href="#poetica">Poètica</a>
-      <a href="#trajectoria">Trajectòria</a>
-      <a href="#premsa">Premsa</a>
-      <a href="#traduccions">Traduccions</a>
-      <a href="#contacte">Contacte</a>
+    <nav id="mobile-menu" class="mobile-menu" popover aria-label="Navegació mòbil" data-i18n-aria="mobileNavLabel">
+      <a href="#obra" data-i18n="nav.obra">Obra</a>
+      <a href="#poetica" data-i18n="nav.poetica">Poètica</a>
+      <a href="#trajectoria" data-i18n="nav.trajectoria">Trajectòria</a>
+      <a href="#premsa" data-i18n="nav.premsa">Premsa</a>
+      <a href="#traduccions" data-i18n="nav.traduccions">Traduccions</a>
+      <a href="#contacte" data-i18n="nav.contacte">Contacte</a>
     </nav>
   </header>
 
   <main>
     <!-- Hero 2.5D Layered Stage -->
-    <section id="inici" class="hero-stage" aria-label="Presentació">
+    <section id="inici" class="hero-stage" aria-label="Presentació" data-i18n-aria="hero.sectionLabel">
       <div class="hero-media" aria-hidden="true">
         <video
           id="hero-video"
@@ -83,45 +93,46 @@
       <div class="container hero-content">
         <div class="hero-copy" data-parallax="-0.08">
           <h1>Josep R. Cerdà</h1>
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n="hero.lead">
             Dramaturg
           </p>
-          <p class="hero-body">
+          <p class="hero-body" data-i18n-html="hero.bodyHtml">
             Viu i treballa a Palma. Ha dirigit més d'una vintena de muntatges teatrals i ha ocupat càrrecs institucionals en la cultura de les Illes Balears. El 2026 va rebre el Premi Àngel Guimerà per <em>La segona línia</em> i diversos guardons pel muntatge de <em>L'arquitecte</em>.
           </p>
           <div class="hero-actions">
-            <a href="#obra" class="btn-primary">Explora l'obra</a>
-            <a href="#contacte" class="btn-secondary">Contacta</a>
+            <a href="#obra" class="btn-primary" data-i18n="hero.ctaPrimary">Explora l'obra</a>
+            <a href="#contacte" class="btn-secondary" data-i18n="hero.ctaSecondary">Contacta</a>
           </div>
         </div>
 
-        <dl class="hero-facts" aria-label="Dades actuals">
+        <dl class="hero-facts" aria-label="Dades actuals" data-i18n-aria="hero.factsLabel">
           <div>
-            <dt>Premi Àngel Guimerà 2026</dt>
-            <dd><em>La segona línia</em></dd>
+            <dt data-i18n="hero.fact1Dt">Premi Àngel Guimerà 2026</dt>
+            <dd data-i18n-html="hero.fact1DdHtml"><em>La segona línia</em></dd>
           </div>
           <div>
-            <dt>Beca ILC 2026</dt>
-            <dd><em>La imatge i el temps</em></dd>
+            <dt data-i18n="hero.fact2Dt">Beca ILC 2026</dt>
+            <dd data-i18n-html="hero.fact2DdHtml"><em>La imatge i el temps</em></dd>
           </div>
           <div>
-            <dt>Última estrena</dt>
-            <dd><em>L'arquitecte</em> (Teatre del Mar, 2025)</dd>
+            <dt data-i18n="hero.fact3Dt">Última estrena</dt>
+            <dd data-i18n-html="hero.fact3DdHtml"><em>L'arquitecte</em> (Teatre del Mar, 2025)</dd>
           </div>
           <div>
-            <dt>Dedicació actual</dt>
-            <dd>Comunicació a l'EASIB i docència</dd>
+            <dt data-i18n="hero.fact4Dt">Dedicació actual</dt>
+            <dd data-i18n="hero.fact4Dd">Comunicació a l'EASIB i docència</dd>
           </div>
         </dl>
       </div>
     </section>
 
     <!-- Atmospheric Stage Plate 1: Electric Cobalt -->
-    <section class="plate-band plate-cobalt" aria-label="Escena de L'arquitecte">
+    <section class="plate-band plate-cobalt" aria-label="Escena de L'arquitecte" data-i18n-aria="plate.sectionLabel">
       <div class="plate-frame">
         <img
           src="assets/larquitecte/hero-facade.webp?v=2"
           alt="Els quatre intèrprets de L'arquitecte al vestíbul d'ascensors de marbre"
+          data-i18n-alt="plate.imgAlt"
           class="plate-img"
           data-parallax="0.12"
           width="1704"
@@ -133,8 +144,8 @@
       </div>
       <div class="container plate-caption-wrap">
         <p class="plate-caption">
-          <span>L'arquitecte</span>
-          <span class="mono-dim">Produccions de Ferro, Teatre del Mar (Palma, 2025). Fotografia: Xisco Alario</span>
+          <span data-i18n="plate.title">L'arquitecte</span>
+          <span class="mono-dim" data-i18n="plate.caption">Produccions de Ferro, Teatre del Mar (Palma, 2025). Fotografia: Xisco Alario</span>
         </p>
       </div>
     </section>
@@ -143,17 +154,17 @@
     <section id="obra" class="band band-paper">
       <div class="container">
         <div class="section-head gallery-head">
-          <h2>Darrers projectes</h2>
-          <div class="gallery-controls" aria-label="Navegació de la galeria">
-            <button type="button" id="gallery-prev" class="arrow-circle" aria-label="Projecte anterior">←</button>
-            <button type="button" id="gallery-next" class="arrow-circle" aria-label="Projecte següent">→</button>
+          <h2 data-i18n="gallery.heading">Darrers projectes</h2>
+          <div class="gallery-controls" aria-label="Navegació de la galeria" data-i18n-aria="gallery.controlsLabel">
+            <button type="button" id="gallery-prev" class="arrow-circle" aria-label="Projecte anterior" data-i18n-aria="gallery.prevLabel">←</button>
+            <button type="button" id="gallery-next" class="arrow-circle" aria-label="Projecte següent" data-i18n-aria="gallery.nextLabel">→</button>
           </div>
         </div>
 
-        <div class="embedded-gallery" aria-label="Galeria 3D de darrers projectes">
+        <div class="embedded-gallery" aria-label="Galeria 3D de darrers projectes" data-i18n-aria="gallery.sectionLabel">
           <div id="gallery-canvas" class="embedded-gallery-canvas"></div>
-          <div id="gallery-pill" class="gallery-pill" aria-hidden="true">Obre la fitxa</div>
-          <p id="gallery-hint" class="embedded-gallery-hint">
+          <div id="gallery-pill" class="gallery-pill" aria-hidden="true" data-i18n="gallery.pill">Obre la fitxa</div>
+          <p id="gallery-hint" class="embedded-gallery-hint" data-i18n="gallery.hintDefault">
             La sala avança sola. Passa el ratolí pels costats o clica un cartell per apropar-t'hi.
           </p>
         </div>
@@ -166,6 +177,7 @@
             <img
               src="assets/larquitecte/detall-forense.webp?v=2"
               alt="Escena d'interrogatori de L'arquitecte amb focus càlid i càmera sobre trípode"
+              data-i18n-alt="spotlight.imgAlt"
               class="spotlight-img"
               data-parallax="0.08"
               width="1317"
@@ -174,16 +186,16 @@
             />
           </div>
           <div class="spotlight-copy">
-            <span class="mono-meta">Producció recent</span>
-            <h3 id="spotlight-title">L'arquitecte</h3>
-            <p>
+            <span class="mono-meta" data-i18n="spotlight.eyebrow">Producció recent</span>
+            <h3 id="spotlight-title" data-i18n="spotlight.title">L'arquitecte</h3>
+            <p data-i18n="spotlight.body">
               Un thriller històric ambientat a la Palma de finals dels anys seixanta sobre la mort d'un arquitecte i les tensions entre el progrés urbanístic, el boom turístic i l'especulació, inspirat en Josep Ferragut i Gabriel Alomar.
             </p>
-            <p class="spotlight-meta">
+            <p class="spotlight-meta" data-i18n="spotlight.meta">
               Premi Jaume Damians, Premi ATAPIB i Premis AAAPIB a millor espectacle i millor direcció (2026).
             </p>
             <button type="button" id="open-architect" class="text-action">
-              <span>Obre la fitxa completa</span>
+              <span data-i18n="spotlight.cta">Obre la fitxa completa</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -191,12 +203,12 @@
 
         <div class="repertory-block">
           <div class="repertory-head">
-            <h2>Repertori</h2>
-            <div class="filter-bar" role="tablist" aria-label="Filtra el repertori">
-              <button type="button" role="tab" data-filter="totes" aria-selected="true">Totes</button>
-              <button type="button" role="tab" data-filter="dramaturgia" aria-selected="false">Dramatúrgia</button>
-              <button type="button" role="tab" data-filter="direccio" aria-selected="false">Direcció</button>
-              <button type="button" role="tab" data-filter="premiades" aria-selected="false">Premiades</button>
+            <h2 data-i18n="repertory.heading">Repertori</h2>
+            <div class="filter-bar" role="tablist" aria-label="Filtra el repertori" data-i18n-aria="repertory.filterLabel">
+              <button type="button" role="tab" data-filter="totes" aria-selected="true" data-i18n="repertory.tabAll">Totes</button>
+              <button type="button" role="tab" data-filter="dramaturgia" aria-selected="false" data-i18n="repertory.tabDramaturgia">Dramatúrgia</button>
+              <button type="button" role="tab" data-filter="direccio" aria-selected="false" data-i18n="repertory.tabDireccio">Direcció</button>
+              <button type="button" role="tab" data-filter="premiades" aria-selected="false" data-i18n="repertory.tabAwarded">Premiades</button>
             </div>
           </div>
 
@@ -225,18 +237,18 @@
       </div>
 
       <div class="container poetica-content">
-        <h2>Poètica</h2>
+        <h2 data-i18n="poetica.heading">Poètica</h2>
         <div class="prose">
-          <p>
+          <p data-i18n-html="poetica.p1Html">
             La dramatúrgia recent de Josep R. Cerdà se centra en tres eixos: les transformacions socials derivades del turisme a Mallorca, la memòria històrica en disputa i la responsabilitat personal davant del poder.
           </p>
-          <p>
+          <p data-i18n-html="poetica.p2Html">
             Les peces combinen drama psicològic i anàlisi política a partir de conflictes concrets: una mort sense aclarir a la Palma dels anys seixanta (<em>L'arquitecte</em>), un hotel tancat fora de temporada (<em>La segona línia</em>) o un duel entre dos homes sobre les fronteres entre èxit, culpa i apropiació (<em>El mal germà</em>).
           </p>
-          <p>
+          <p data-i18n-html="poetica.p3Html">
             També ha dirigit adaptacions d'Ibsen (<em>Un enemic del poble</em>), Txékhov (<em>Vània</em>), Shakespeare (<em>Hamlet party</em>) i Mary Shelley (<em>Víctor i el monstre</em>), a més de l'òpera <em>Falstaff</em> de Salieri i l'espectacle de dansa <em>Imitació del foc</em>.
           </p>
-          <p>
+          <p data-i18n-html="poetica.p4Html">
             Fora de l'escena, és autor de la novel·la infantil <em>Maria i el monstre</em> i del guió de la novel·la gràfica <em>La pitjor pel·lícula del món</em>.
           </p>
         </div>
@@ -247,7 +259,7 @@
     <section id="trajectoria" class="band band-paper">
       <div class="container">
         <div class="section-head">
-          <h2>Trajectòria</h2>
+          <h2 data-i18n="trajectoria.heading">Trajectòria</h2>
         </div>
 
         <div class="archival-pair">
@@ -256,6 +268,7 @@
               <img
                 src="assets/trajectoria-omnium.webp"
                 alt="Josep R. Cerdà al photocall de la Nit de les Lletres Catalanes (Òmnium i IEC)"
+                data-i18n-alt="trajectoria.img1Alt"
                 class="archival-img"
                 data-parallax="0.05"
                 width="1600"
@@ -264,8 +277,8 @@
               />
             </div>
             <figcaption class="archival-caption">
-              <span>Photocall de la Nit de les Lletres Catalanes</span>
-              <span class="mono-meta">Òmnium i IEC (2026)</span>
+              <span data-i18n="trajectoria.img1Caption">Photocall de la Nit de les Lletres Catalanes</span>
+              <span class="mono-meta" data-i18n="trajectoria.img1Meta">Òmnium i IEC (2026)</span>
             </figcaption>
           </figure>
 
@@ -274,6 +287,7 @@
               <img
                 src="assets/premi-angel-guimera.webp"
                 alt="Lliurament del Premi Àngel Guimerà de literatura dramàtica a Josep R. Cerdà"
+                data-i18n-alt="trajectoria.img2Alt"
                 class="archival-img archival-img-award"
                 data-parallax="0.05"
                 width="1600"
@@ -282,8 +296,8 @@
               />
             </div>
             <figcaption class="archival-caption">
-              <span>Lliurament del Premi Àngel Guimerà</span>
-              <span class="mono-meta">2026</span>
+              <span data-i18n="trajectoria.img2Caption">Lliurament del Premi Àngel Guimerà</span>
+              <span class="mono-meta" data-i18n="trajectoria.img2Meta">2026</span>
             </figcaption>
           </figure>
         </div>
@@ -309,7 +323,7 @@
 
       <div class="container premsa-content">
         <div class="section-head">
-          <h2>Premsa i crítica</h2>
+          <h2 data-i18n="premsa.heading">Premsa i crítica</h2>
         </div>
 
         <div id="press-grid" class="press-grid"></div>
@@ -321,8 +335,8 @@
       <div class="container">
         <div class="translations-head">
           <div>
-            <h2>Traduccions</h2>
-            <p class="translations-lead">
+            <h2 data-i18n="traduccions.heading">Traduccions</h2>
+            <p class="translations-lead" data-i18n="traduccions.lead">
               Diverses obres compten amb traduccions al castellà i a l'anglès disponibles a Catalandrama, la plataforma de difusió internacional de la dramatúrgia catalana contemporània.
             </p>
           </div>
@@ -332,7 +346,7 @@
             rel="noopener noreferrer"
             class="text-action"
           >
-            <span>Perfil a Catalandrama</span>
+            <span data-i18n="traduccions.cta">Perfil a Catalandrama</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -346,17 +360,17 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-direct">
-            <h2>Contacte</h2>
-            <p class="contact-body">
+            <h2 data-i18n="contacte.heading">Contacte</h2>
+            <p class="contact-body" data-i18n="contacte.body">
               Per a encàrrecs de dramatúrgia, direcció, lectura de textos o participació en jornades i jurats.
             </p>
             <dl class="contact-details">
               <div>
-                <dt>Correu electrònic</dt>
+                <dt data-i18n="contacte.emailDt">Correu electrònic</dt>
                 <dd><a href="mailto:pepcerda@gmail.com">pepcerda@gmail.com</a></dd>
               </div>
               <div>
-                <dt>Xarxes socials</dt>
+                <dt data-i18n="contacte.socialDt">Xarxes socials</dt>
                 <dd class="social-links">
                   <a href="https://instagram.com/pepcerda" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Josep R. Cerdà">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -390,7 +404,7 @@
           </div>
 
           <div class="contact-links">
-            <h3>Arxius i enllaços públics</h3>
+            <h3 data-i18n="contacte.linksHeading">Arxius i enllaços públics</h3>
             <ul id="links-list" class="links-list"></ul>
           </div>
         </div>
@@ -412,7 +426,7 @@
           <span id="dialog-year" class="mono-meta"></span>
           <h2 id="dialog-title"></h2>
         </div>
-        <button type="button" id="dialog-close" class="btn-ghost" aria-label="Tanca la fitxa">Tanca</button>
+        <button type="button" id="dialog-close" class="btn-ghost" aria-label="Tanca la fitxa" data-i18n="dialog.close" data-i18n-aria="dialog.closeAria">Tanca</button>
       </div>
 
       <div class="dialog-body">
@@ -422,22 +436,22 @@
 
         <div class="dialog-info">
           <section>
-            <h3>Sinopsi</h3>
+            <h3 data-i18n="dialog.synopsis">Sinopsi</h3>
             <p id="dialog-synopsis"></p>
           </section>
 
           <section id="dialog-awards-section">
-            <h3>Reconeixements</h3>
+            <h3 data-i18n="dialog.awards">Reconeixements</h3>
             <ul id="dialog-awards" class="dialog-list"></ul>
           </section>
 
           <section id="dialog-production-section">
-            <h3>Estrena i publicació</h3>
+            <h3 data-i18n="dialog.production">Estrena i publicació</h3>
             <p id="dialog-production"></p>
           </section>
 
           <section id="dialog-links-section" hidden>
-            <h3>Enllaços</h3>
+            <h3 data-i18n="dialog.links">Enllaços</h3>
             <ul id="dialog-links" class="links-list"></ul>
           </section>
         </div>
@@ -445,6 +459,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="app.js?v=8"></script>
+  <script type="module" src="app.js?v=9"></script>
 </body>
 </html>
