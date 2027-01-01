@@ -1437,10 +1437,47 @@ h3 {
     padding: 2rem var(--gutter) 2.75rem;
   }
 
-  .timeline-item,
-  .translation-item {
+  .timeline-item {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
+  }
+
+  .translation-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.15rem 0.45rem;
+    align-items: baseline;
+    padding-block: 0.65rem;
+  }
+
+  .translation-work {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .translation-item .mono-meta {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .translation-title {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .translation-translator {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  .translation-translator::before {
+    content: "·";
+    margin-inline-end: 0.45rem;
+    color: var(--muted);
   }
 
   .work-row-btn {
