@@ -21,7 +21,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <header id="site-header" class="site-header">
@@ -263,14 +263,16 @@
       </div>
     </section>
 
-    <!-- Trajectòria with archival plate -->
+    <!-- Trajectòria with full-bleed archival triptych -->
     <section id="trajectoria" class="band band-paper">
       <div class="container">
         <div class="section-head">
           <h2 data-i18n="trajectoria.heading">Trajectòria</h2>
         </div>
+      </div>
 
-        <div class="archival-pair">
+      <div class="archival-band">
+        <div class="archival-triptych">
           <figure class="archival-plate">
             <div class="archival-frame">
               <img
@@ -308,8 +310,29 @@
               <span class="mono-meta" data-i18n="trajectoria.img2Meta">2026</span>
             </figcaption>
           </figure>
-        </div>
 
+          <figure class="archival-plate">
+            <div class="archival-frame">
+              <img
+                src="assets/discurs-angel-guimera.webp"
+                alt="Discurs de Josep R. Cerdà amb el Premi Àngel Guimerà a la 75a Nit de les Lletres Catalanes"
+                data-i18n-alt="trajectoria.img3Alt"
+                class="archival-img archival-img-speech"
+                data-parallax="0.05"
+                width="1600"
+                height="1066"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="archival-caption">
+              <span data-i18n="trajectoria.img3Caption">Discurs d'agraïment · 75a Nit de les Lletres Catalanes</span>
+              <span class="mono-meta" data-i18n="trajectoria.img3Meta">2026</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="container">
         <ul id="timeline-list" class="timeline-list"></ul>
       </div>
     </section>
@@ -467,6 +490,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=12"></script>
 </body>
 </html>

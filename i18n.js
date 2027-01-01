@@ -97,7 +97,10 @@ export const UI_STRINGS = {
       img1Meta: "Òmnium i IEC (2026)",
       img2Alt: "Lliurament del Premi Àngel Guimerà de literatura dramàtica a Josep R. Cerdà",
       img2Caption: "Lliurament del Premi Àngel Guimerà",
-      img2Meta: "2026"
+      img2Meta: "2026",
+      img3Alt: "Discurs de Josep R. Cerdà amb el Premi Àngel Guimerà a la 75a Nit de les Lletres Catalanes",
+      img3Caption: "Discurs d'agraïment · 75a Nit de les Lletres Catalanes",
+      img3Meta: "2026"
     },
     premsa: {
       heading: "Premsa i crítica"
@@ -221,7 +224,10 @@ export const UI_STRINGS = {
       img1Meta: "Òmnium e IEC (2026)",
       img2Alt: "Entrega del Premio Àngel Guimerà de literatura dramática a Josep R. Cerdà",
       img2Caption: "Entrega del Premio Àngel Guimerà",
-      img2Meta: "2026"
+      img2Meta: "2026",
+      img3Alt: "Discurso de Josep R. Cerdà con el Premio Àngel Guimerà en la 75.ª Nit de les Lletres Catalanes",
+      img3Caption: "Discurso de agradecimiento · 75.ª Nit de les Lletres Catalanes",
+      img3Meta: "2026"
     },
     premsa: {
       heading: "Prensa y crítica"
@@ -345,7 +351,10 @@ export const UI_STRINGS = {
       img1Meta: "Òmnium & IEC (2026)",
       img2Alt: "Presentation of the Àngel Guimerà Dramatic Literature Award to Josep R. Cerdà",
       img2Caption: "Àngel Guimerà Award ceremony",
-      img2Meta: "2026"
+      img2Meta: "2026",
+      img3Alt: "Josep R. Cerdà delivering his acceptance speech with the Àngel Guimerà Award at the 75th Nit de les Lletres Catalanes",
+      img3Caption: "Acceptance speech · 75th Nit de les Lletres Catalanes",
+      img3Meta: "2026"
     },
     premsa: {
       heading: "Press & criticism"
@@ -867,14 +876,14 @@ const TIMELINE_I18N = {
       place: "Ensenyaments Artístics Superiors de les Illes Balears (EASIB)"
     },
     {
-      period: "Desde 2017",
-      role: "Diseñador y coordinador de programas educativos",
-      place: "Veus emergents, Ficcions, Tutories teatrals y Tutories de dansa en el Teatre Principal de Palma"
-    },
-    {
       period: "2019–2023",
       role: "Director gerente",
       place: "Fundació Teatre Principal de Palma"
+    },
+    {
+      period: "2017–2019",
+      role: "Diseñador y coordinador de programas educativos",
+      place: "Veus emergents, Ficcions y Tutories teatrals en el Teatre Principal de Palma"
     },
     {
       period: "2015–2017",
@@ -909,14 +918,14 @@ const TIMELINE_I18N = {
       place: "Higher Artistic Education of the Balearic Islands (EASIB)"
     },
     {
-      period: "Since 2017",
-      role: "Designer & coordinator of educational programmes",
-      place: "Veus emergents, Ficcions, Tutories teatrals & Tutories de dansa at Teatre Principal de Palma"
-    },
-    {
       period: "2019–2023",
       role: "Managing Director",
       place: "Fundació Teatre Principal de Palma"
+    },
+    {
+      period: "2017–2019",
+      role: "Designer & coordinator of educational programmes",
+      place: "Veus emergents, Ficcions & Tutories teatrals at Teatre Principal de Palma"
     },
     {
       period: "2015–2017",

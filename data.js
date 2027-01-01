@@ -549,14 +549,14 @@ export const TIMELINE = [
     place: "Ensenyaments Artístics Superiors de les Illes Balears (EASIB)"
   },
   {
-    period: "Des de 2017",
-    role: "Dissenyador i coordinador de programes educatius",
-    place: "Veus emergents, Ficcions, Tutories teatrals i Tutories de dansa al Teatre Principal de Palma"
-  },
-  {
     period: "2019–2023",
     role: "Director gerent",
     place: "Fundació Teatre Principal de Palma"
+  },
+  {
+    period: "2017–2019",
+    role: "Dissenyador i coordinador de programes educatius",
+    place: "Veus emergents, Ficcions i Tutories teatrals al Teatre Principal de Palma"
   },
   {
     period: "2015–2017",
