@@ -469,7 +469,18 @@ export const WORKS = [
     synopsis: "Peça estrenada a Microteatre de Palma, publicada per Órbita Editorial i adaptada a curtmetratge.",
     awards: [],
     production: "Microteatre (Palma, 2011). Publicada per Órbita Editorial (2012).",
-    link: null
+    links: [
+      {
+        label: "Article a Núvol",
+        description: "nuvol.com",
+        url: "https://www.nuvol.com/teatre-i-dansa/anem-de-putes-22378"
+      },
+      {
+        label: "Curtmetratge Merceria",
+        description: "vimeo.com",
+        url: "https://vimeo.com/56644964/41d485d862"
+      }
+    ]
   },
   {
     id: "fotos-de-petra",
