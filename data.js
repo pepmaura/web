@@ -466,9 +466,10 @@ export const WORKS = [
     category: "dramaturgia",
     awarded: false,
     format: "Microteatre",
-    synopsis: "Peça estrenada a Microteatre de Palma, publicada per Órbita Editorial i adaptada a curtmetratge.",
+    synopsis:
+      "Dos amics preparen una festa per al comiat de fadrí d'un altre company. El tema de la prostitució és l'excusa per parlar de la degradació que ha sofert la ciutat de Palma en les darreres dècades. El canvi de condicions de vida és una anècdota inspirada en dones que varen viure com a mestresses de casa als anys 70 i després es varen separar o, més recentment, en persones que han perdut la feina. La despersonalització del centre de la ciutat encara resulta estranya per als palmesans que hi varen créixer abans que es convertís en un parc temàtic turístic.",
     awards: [],
-    production: "Microteatre (Palma, 2011). Publicada per Órbita Editorial (2012).",
+    production: "Estrenada a Microteatre (Palma, 2011). Publicada per Órbita Editorial (2012) i adaptada a curtmetratge.",
     links: [
       {
         label: "Article a Núvol",
