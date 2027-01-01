@@ -569,7 +569,8 @@ const WORKS_I18N = {
         "Previa en Fan Cultura",
         "Crítica de Javier Matesanz",
         "Artículo en El País",
-        "Dossier de prensa Jardí desolat"
+        "Dossier de prensa Jardí desolat",
+        "Vídeos en YouTube (@teatredeque)"
       ]
     },
     "mes-enlla-de-la-mar": {
@@ -806,7 +807,8 @@ const WORKS_I18N = {
         "Preview in Fan Cultura",
         "Review by Javier Matesanz",
         "Article in El País",
-        "Jardí desolat press dossier"
+        "Jardí desolat press dossier",
+        "Videos on YouTube (@teatredeque)"
       ]
     },
     "mes-enlla-de-la-mar": {

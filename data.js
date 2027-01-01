@@ -444,6 +444,11 @@ export const WORKS = [
         label: "Dossier de premsa Jardí desolat",
         description: "Google Docs",
         url: "https://docs.google.com/document/d/1vkhtoGgn7Vfv_2uyMPQ-e8CbX38W2u7TpjaC-6-0lDE/edit?usp=drivesdk"
+      },
+      {
+        label: "Vídeos a YouTube (@teatredeque)",
+        description: "youtube.com",
+        url: "https://www.youtube.com/@teatredeque/videos"
       }
     ]
   },
