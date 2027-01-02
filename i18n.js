@@ -11,6 +11,7 @@ export const UI_STRINGS = {
     metaDescription:
       "Portafoli de Josep R. Cerdà i Mas: dramatúrgia, direcció teatral, gestió cultural i docència a Palma.",
     langSwitchLabel: "Canvia l'idioma",
+    skipToContent: "Salta al contingut",
     navLabel: "Navegació principal",
     mobileNavLabel: "Navegació mòbil",
     menuLabel: "Menú",
@@ -51,7 +52,10 @@ export const UI_STRINGS = {
       pill: "Obre la fitxa",
       hintDefault:
         "La sala avança sola. Passa el ratolí pels costats o clica un cartell per apropar-t'hi.",
-      hintFocused: (title) => `${title} — Clica el cartell per obrir la fitxa.`
+      hintDefaultTouch:
+        "La sala avança sola. Llisca cap als costats o toca un cartell per obrir-lo.",
+      hintFocused: (title) => `${title} — Clica el cartell per obrir la fitxa.`,
+      hintFocusedTouch: (title) => `${title} — Toca el cartell per obrir la fitxa.`
     },
     spotlight: {
       imgAlt: "Escena d'interrogatori de L'arquitecte amb focus càlid i càmera sobre trípode",
@@ -132,6 +136,7 @@ export const UI_STRINGS = {
     metaDescription:
       "Portafolio de Josep R. Cerdà i Mas: dramaturgia, dirección teatral, gestión cultural y docencia en Palma.",
     langSwitchLabel: "Cambiar de idioma",
+    skipToContent: "Saltar al contenido",
     navLabel: "Navegación principal",
     mobileNavLabel: "Navegación móvil",
     menuLabel: "Menú",
@@ -172,7 +177,10 @@ export const UI_STRINGS = {
       pill: "Abrir la ficha",
       hintDefault:
         "La sala avanza sola. Pasa el ratón por los laterales o haz clic en un cartel para acercarte.",
-      hintFocused: (title) => `${title} — Haz clic en el cartel para abrir la ficha.`
+      hintDefaultTouch:
+        "La sala avanza sola. Desliza hacia los lados o toca un cartel para abrirlo.",
+      hintFocused: (title) => `${title} — Haz clic en el cartel para abrir la ficha.`,
+      hintFocusedTouch: (title) => `${title} — Toca el cartel para abrir la ficha.`
     },
     spotlight: {
       imgAlt: "Escena de interrogatorio de El arquitecto con foco cálido y cámara sobre trípode",
@@ -253,6 +261,7 @@ export const UI_STRINGS = {
     metaDescription:
       "Portfolio of Josep R. Cerdà i Mas: playwriting, stage direction, cultural management, and teaching in Palma.",
     langSwitchLabel: "Change language",
+    skipToContent: "Skip to content",
     navLabel: "Main navigation",
     mobileNavLabel: "Mobile navigation",
     menuLabel: "Menu",
@@ -293,7 +302,10 @@ export const UI_STRINGS = {
       pill: "Open details",
       hintDefault:
         "The gallery drifts automatically. Hover the edges or click a poster to zoom in.",
-      hintFocused: (title) => `${title} — Click the poster to open details.`
+      hintDefaultTouch:
+        "The gallery drifts automatically. Swipe sideways or tap a poster to open details.",
+      hintFocused: (title) => `${title} — Click the poster to open details.`,
+      hintFocusedTouch: (title) => `${title} — Tap the poster to open details.`
     },
     spotlight: {
       imgAlt: "Interrogation scene from The Architect with warm spotlight and camera on tripod",

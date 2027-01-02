@@ -234,14 +234,38 @@ h3 {
   border-radius: 0.25rem;
 }
 
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  background-color: var(--stage-ink);
+  color: var(--stage);
+  font-weight: 500;
+  border-radius: 0.25rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 140ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
 .mobile-menu {
-  inset: 3.75rem 1rem auto 1rem;
+  position: fixed;
+  inset: 4.125rem 1rem auto auto;
+  inline-size: min(calc(100% - 2rem), 18rem);
+  max-block-size: calc(100dvh - 5rem);
+  overflow: auto;
   margin: 0;
   padding: 0.5rem 1rem;
   background-color: var(--stage);
   color: var(--stage-ink);
   border: 1px solid var(--stage-line);
   border-radius: 0.25rem;
+  box-shadow: 0 18px 40px rgba(6, 11, 22, 0.42);
 }
 
 .mobile-menu:popover-open {
@@ -813,30 +837,34 @@ h3 {
   gap: 1.25rem;
   overflow-x: auto;
   overflow-y: hidden;
+  padding: 0.3125rem;
+  padding-block-end: 0;
+  margin-inline: -0.3125rem;
   border-block-end: 1px solid var(--line);
 }
 
-.filter-bar [role="tab"] {
+.filter-bar button {
   position: relative;
   flex: none;
   padding-block: 0.5rem 0.625rem;
+  margin-block-end: 0.3125rem;
   font-size: 0.9375rem;
   color: var(--muted);
   transition: color 160ms ease;
 }
 
-.filter-bar [role="tab"]:hover {
+.filter-bar button:hover {
   color: var(--ink);
 }
 
-.filter-bar [aria-selected="true"] {
+.filter-bar [aria-pressed="true"] {
   color: var(--ink);
 }
 
-.filter-bar [aria-selected="true"]::after {
+.filter-bar [aria-pressed="true"]::after {
   content: "";
   position: absolute;
-  inset: auto 0 0 0;
+  inset: auto 0 -0.3125rem 0;
   border-block-end: 2px solid var(--accent);
 }
 
@@ -1304,8 +1332,14 @@ h3 {
   inline-size: min(100% - 2rem, 58rem);
 }
 
+.work-dialog:modal {
+  overscroll-behavior: contain;
+}
+
 .work-dialog::backdrop {
   background-color: rgb(20 33 61 / 0.68);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .dialog-panel {

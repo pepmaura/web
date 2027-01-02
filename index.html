@@ -8,6 +8,45 @@
     name="description"
     content="Portafoli de Josep R. Cerdà i Mas: dramatúrgia, direcció teatral, gestió cultural i docència a Palma."
   />
+  <link rel="canonical" href="https://pepcerda.com/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2314213d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f2f6fb'%3EJC%3C/text%3E%3C/svg%3E"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Josep R. Cerdà" />
+  <meta property="og:url" content="https://pepcerda.com/" />
+  <meta property="og:title" content="Josep R. Cerdà — Dramaturg" />
+  <meta
+    property="og:description"
+    content="Portafoli de Josep R. Cerdà i Mas: dramatúrgia, direcció teatral, gestió cultural i docència a Palma."
+  />
+  <meta property="og:image" content="https://pepcerda.com/assets/larquitecte/detall-forense.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#14213d" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Josep R. Cerdà i Mas",
+      "alternateName": "Josep R. Cerdà",
+      "jobTitle": "Dramaturg i director teatral",
+      "url": "https://pepcerda.com/",
+      "image": "https://pepcerda.com/assets/larquitecte/detall-forense.webp",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Palma, Mallorca"
+      },
+      "sameAs": [
+        "https://www.catalandrama.cat/autor/josep-r-cerda/",
+        "https://instagram.com/pepcerda",
+        "https://x.com/pepcerda",
+        "https://www.facebook.com/pepcerda",
+        "https://www.linkedin.com/in/pepcerda/"
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -21,9 +60,10 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Salta al contingut</a>
   <header id="site-header" class="site-header">
     <div class="container header-inner">
       <a href="#inici" class="brand">Josep R. Cerdà</a>
@@ -67,7 +107,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- Hero 2.5D Layered Stage -->
     <section id="inici" class="hero-stage" aria-label="Presentació" data-i18n-aria="hero.sectionLabel">
       <div class="hero-media" aria-hidden="true">
@@ -80,7 +120,7 @@
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
           poster="assets/larquitecte/hero-video-poster.webp"
           width="1920"
           height="1080"
@@ -188,11 +228,11 @@
         <div class="repertory-block">
           <div class="repertory-head">
             <h2 data-i18n="repertory.heading">Repertori</h2>
-            <div class="filter-bar" role="tablist" aria-label="Filtra el repertori" data-i18n-aria="repertory.filterLabel">
-              <button type="button" role="tab" data-filter="totes" aria-selected="true" data-i18n="repertory.tabAll">Totes</button>
-              <button type="button" role="tab" data-filter="dramaturgia" aria-selected="false" data-i18n="repertory.tabDramaturgia">Dramatúrgia</button>
-              <button type="button" role="tab" data-filter="direccio" aria-selected="false" data-i18n="repertory.tabDireccio">Direcció</button>
-              <button type="button" role="tab" data-filter="premiades" aria-selected="false" data-i18n="repertory.tabAwarded">Premiades</button>
+            <div class="filter-bar" role="group" aria-label="Filtra el repertori" data-i18n-aria="repertory.filterLabel">
+              <button type="button" data-filter="totes" aria-pressed="true" data-i18n="repertory.tabAll">Totes</button>
+              <button type="button" data-filter="dramaturgia" aria-pressed="false" data-i18n="repertory.tabDramaturgia">Dramatúrgia</button>
+              <button type="button" data-filter="direccio" aria-pressed="false" data-i18n="repertory.tabDireccio">Direcció</button>
+              <button type="button" data-filter="premiades" aria-pressed="false" data-i18n="repertory.tabAwarded">Premiades</button>
             </div>
           </div>
 
@@ -466,6 +506,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="app.js?v=23"></script>
+  <script type="module" src="app.js?v=24"></script>
 </body>
 </html>

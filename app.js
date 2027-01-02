@@ -12,7 +12,7 @@ import {
   localizeTimeline,
   localizePress,
   localizePublicLinks
-} from "./i18n.js?v=23";
+} from "./i18n.js?v=24";
 import { initGallery } from "./gallery.js?v=9";
 
 const INITIAL_VISIBLE_ROWS = 8;
@@ -62,6 +62,12 @@ function getInitialFilter() {
   return valid.includes(f) ? f : "totes";
 }
 
+function getInitialWorkId() {
+  const params = new URLSearchParams(window.location.search);
+  const workId = params.get("obra");
+  return workId && WORKS.some((w) => w.id === workId) ? workId : null;
+}
+
 const state = {
   lang: getInitialLang(),
   filter: getInitialFilter(),
@@ -76,9 +82,12 @@ const galleryHint = document.getElementById("gallery-hint");
 const workList = document.getElementById("work-list");
 const toggleMoreBtn = document.getElementById("toggle-more");
 const openArchitectBtn = document.getElementById("open-architect");
-const filterTabs = [...document.querySelectorAll('.filter-bar [role="tab"]')];
+const filterButtons = [...document.querySelectorAll(".filter-bar [data-filter]")];
 const langButtons = [...document.querySelectorAll(".lang-switch [data-lang]")];
 const metaDescriptionEl = document.querySelector('meta[name="description"]');
+const ogTitleEl = document.querySelector('meta[property="og:title"]');
+const ogDescriptionEl = document.querySelector('meta[property="og:description"]');
+const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)");
 
 const dialog = document.getElementById("work-dialog");
 const dialogClose = document.getElementById("dialog-close");
@@ -127,6 +136,11 @@ function syncUrl() {
   } else {
     url.searchParams.set("filtre", state.filter);
   }
+  if (state.openWorkId) {
+    url.searchParams.set("obra", state.openWorkId);
+  } else {
+    url.searchParams.delete("obra");
+  }
   window.history.replaceState({}, "", url);
 }
 
@@ -136,6 +150,12 @@ function applyStaticTranslations() {
   document.title = t.pageTitle;
   if (metaDescriptionEl) {
     metaDescriptionEl.setAttribute("content", t.metaDescription);
+  }
+  if (ogTitleEl) {
+    ogTitleEl.setAttribute("content", t.pageTitle);
+  }
+  if (ogDescriptionEl) {
+    ogDescriptionEl.setAttribute("content", t.metaDescription);
   }
 
   for (const el of document.querySelectorAll("[data-i18n]")) {
@@ -166,14 +186,19 @@ function applyStaticTranslations() {
 function updateGalleryHint() {
   if (!galleryHint) return;
   const t = getUI();
+  const touch = isTouchDevice.matches;
   if (state.focusedWorkId) {
     const work = getLocalizedWorks().find((w) => w.id === state.focusedWorkId);
     if (work) {
-      galleryHint.textContent = t.gallery.hintFocused(work.title);
+      galleryHint.textContent = touch
+        ? (t.gallery.hintFocusedTouch || t.gallery.hintFocused)(work.title)
+        : t.gallery.hintFocused(work.title);
       return;
     }
   }
-  galleryHint.textContent = t.gallery.hintDefault;
+  galleryHint.textContent = touch
+    ? t.gallery.hintDefaultTouch || t.gallery.hintDefault
+    : t.gallery.hintDefault;
 }
 
 function getFilteredWorks() {
@@ -274,6 +299,7 @@ function openWorkDialog(work) {
   if (!work) return;
   const localized = getLocalizedWorks().find((w) => w.id === work.id) || work;
   populateWorkDialog(localized);
+  syncUrl();
   if (!dialog.open) {
     dialog.showModal();
   }
@@ -318,9 +344,9 @@ function renderRecentIndex(galleryApi) {
 
 function renderRepertory() {
   const t = getUI();
-  for (const tab of filterTabs) {
-    const selected = tab.dataset.filter === state.filter;
-    tab.setAttribute("aria-selected", String(selected));
+  for (const btn of filterButtons) {
+    const selected = btn.dataset.filter === state.filter;
+    btn.setAttribute("aria-pressed", String(selected));
   }
 
   const filtered = getFilteredWorks();
@@ -571,9 +597,9 @@ for (const btn of langButtons) {
   btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
 }
 
-for (const tab of filterTabs) {
-  tab.addEventListener("click", () => {
-    state.filter = tab.dataset.filter;
+for (const btn of filterButtons) {
+  btn.addEventListener("click", () => {
+    state.filter = btn.dataset.filter;
     state.expanded = false;
     syncUrl();
     renderRepertory();
@@ -598,7 +624,10 @@ dialog.addEventListener("click", (event) => {
 });
 dialog.addEventListener("close", () => {
   state.openWorkId = null;
+  syncUrl();
 });
+
+isTouchDevice.addEventListener?.("change", updateGalleryHint);
 
 for (const link of mobileMenu.querySelectorAll("a")) {
   link.addEventListener("click", () => {
@@ -611,12 +640,31 @@ for (const link of mobileMenu.querySelectorAll("a")) {
 document.getElementById("gallery-prev").addEventListener("click", () => galleryApi.prev());
 document.getElementById("gallery-next").addEventListener("click", () => galleryApi.next());
 
-// Pause hero video automatically for users who prefer reduced motion
+// Pause hero video automatically for reduced motion or Data Saver mode
 const heroVideo = document.getElementById("hero-video");
-if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  heroVideo.removeAttribute("autoplay");
-  heroVideo.pause();
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const saveData = Boolean(navigator.connection?.saveData);
+
+function syncHeroVideoPlayback() {
+  if (!heroVideo) return;
+  if (reducedMotionQuery.matches || saveData) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  } else {
+    heroVideo.play?.().catch(() => {
+      // Ignore autoplay blocks
+    });
+  }
 }
+
+syncHeroVideoPlayback();
+reducedMotionQuery.addEventListener?.("change", syncHeroVideoPlayback);
 
 renderAll(false);
 setupScrollDepth();
+
+const initialWorkId = getInitialWorkId();
+if (initialWorkId) {
+  const initialWork = getLocalizedWorks().find((w) => w.id === initialWorkId);
+  if (initialWork) openWorkDialog(initialWork);
+}
