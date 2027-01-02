@@ -53,7 +53,7 @@ export const UI_STRINGS = {
       hintDefault:
         "La sala avança sola. Passa el ratolí pels costats o clica un cartell per apropar-t'hi.",
       hintDefaultTouch:
-        "La sala avança sola. Llisca cap als costats o toca un cartell per obrir-lo.",
+        "Llisca cap als costats o toca un cartell per obrir-lo.",
       hintFocused: (title) => `${title} — Clica el cartell per obrir la fitxa.`,
       hintFocusedTouch: (title) => `${title} — Toca el cartell per obrir la fitxa.`
     },
@@ -178,7 +178,7 @@ export const UI_STRINGS = {
       hintDefault:
         "La sala avanza sola. Pasa el ratón por los laterales o haz clic en un cartel para acercarte.",
       hintDefaultTouch:
-        "La sala avanza sola. Desliza hacia los lados o toca un cartel para abrirlo.",
+        "Desliza hacia los lados o toca un cartel para abrirlo.",
       hintFocused: (title) => `${title} — Haz clic en el cartel para abrir la ficha.`,
       hintFocusedTouch: (title) => `${title} — Toca el cartel para abrir la ficha.`
     },
@@ -303,7 +303,7 @@ export const UI_STRINGS = {
       hintDefault:
         "The gallery drifts automatically. Hover the edges or click a poster to zoom in.",
       hintDefaultTouch:
-        "The gallery drifts automatically. Swipe sideways or tap a poster to open details.",
+        "Swipe sideways or tap a poster to open details.",
       hintFocused: (title) => `${title} — Click the poster to open details.`,
       hintFocusedTouch: (title) => `${title} — Tap the poster to open details.`
     },

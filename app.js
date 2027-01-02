@@ -12,8 +12,8 @@ import {
   localizeTimeline,
   localizePress,
   localizePublicLinks
-} from "./i18n.js?v=24";
-import { initGallery } from "./gallery.js?v=9";
+} from "./i18n.js?v=25";
+import { initGallery } from "./gallery.js?v=10";
 
 const INITIAL_VISIBLE_ROWS = 8;
 const LANG_STORAGE_KEY = "pepcerda-lang";
@@ -88,6 +88,7 @@ const metaDescriptionEl = document.querySelector('meta[name="description"]');
 const ogTitleEl = document.querySelector('meta[property="og:title"]');
 const ogDescriptionEl = document.querySelector('meta[property="og:description"]');
 const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)");
+const isMobileViewport = window.matchMedia("(max-width: 680px)");
 
 const dialog = document.getElementById("work-dialog");
 const dialogClose = document.getElementById("dialog-close");
@@ -186,17 +187,17 @@ function applyStaticTranslations() {
 function updateGalleryHint() {
   if (!galleryHint) return;
   const t = getUI();
-  const touch = isTouchDevice.matches;
+  const mobile = isTouchDevice.matches || isMobileViewport.matches;
   if (state.focusedWorkId) {
     const work = getLocalizedWorks().find((w) => w.id === state.focusedWorkId);
     if (work) {
-      galleryHint.textContent = touch
+      galleryHint.textContent = mobile
         ? (t.gallery.hintFocusedTouch || t.gallery.hintFocused)(work.title)
         : t.gallery.hintFocused(work.title);
       return;
     }
   }
-  galleryHint.textContent = touch
+  galleryHint.textContent = mobile
     ? t.gallery.hintDefaultTouch || t.gallery.hintDefault
     : t.gallery.hintDefault;
 }
@@ -634,6 +635,7 @@ dialog.addEventListener("close", () => {
 });
 
 isTouchDevice.addEventListener?.("change", updateGalleryHint);
+isMobileViewport.addEventListener?.("change", updateGalleryHint);
 
 for (const link of mobileMenu.querySelectorAll("a")) {
   link.addEventListener("click", () => {

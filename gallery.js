@@ -1163,11 +1163,11 @@ export function initGallery({
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
 
-    // Gentle organic motion: slow ambient museum drift when idle, or smooth edge-steering on hover
+    // Gentle organic motion: slow ambient museum drift when idle (desktop only), or smooth edge-steering on hover
     if (!prefersReducedMotion && !dragging && !focusedItem && !glide) {
       if (pointerInside && Math.abs(edgeSteer) > 0.05 && !hoveredPoster) {
         targetTh += edgeSteer * 0.28 * dt;
-      } else if (!pointerInside && now - userInteractedAt > 1800) {
+      } else if (!pointerInside && !isTouch && !isNarrow() && now - userInteractedAt > 1800) {
         targetTh -= 0.032 * dt;
       }
     }
