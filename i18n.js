@@ -396,7 +396,7 @@ const WORKS_I18N = {
       awardLabel: "Beca ILC",
       format: "En desarrollo",
       synopsis:
-        "Entrelaza una investigación actual con un encuentro imaginado en 1967 entre Leni Riefenstahl y Llorenç Villalonga para examinar la reputación artística y la responsabilidad política.",
+        "Elena, una investigadora barcelonesa, reconoce en unas imágenes de archivo rodadas en Mallorca una manera de filmar que le recuerda a Leni Riefenstahl. La intuición no basta para atribuirle la película: necesita identificar una casa, reconstruir el recorrido de la bobina y encontrar documentos que sostengan la hipótesis. Por eso viaja a la isla, donde conoce a Marc, un historiador que la ayudará a reconstruir el pasado a partir de aquellas imágenes.",
       awards: [
         "Beca de creación de la Institució de les Lletres Catalanes (2026) para autores consolidados"
       ],
@@ -637,7 +637,7 @@ const WORKS_I18N = {
       awardLabel: "ILC Grant",
       format: "In development",
       synopsis:
-        "Interweaves a present-day investigation with an imagined 1967 encounter between Leni Riefenstahl and Llorenç Villalonga to examine artistic reputation and political responsibility.",
+        "Elena, a researcher from Barcelona, recognises a style of filming reminiscent of Leni Riefenstahl in archival footage shot in Mallorca. Intuition alone is not enough to attribute the film to her: she needs to identify a house, trace the reel's journey, and find documents to support the hypothesis. She travels to the island, where she meets Marc, a historian who will help her reconstruct the past from those images.",
       awards: [
         "Creation grant from the Institució de les Lletres Catalanes (2026) for established authors"
       ],

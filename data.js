@@ -53,7 +53,7 @@ export const WORKS = [
     awardLabel: "Beca ILC",
     format: "En desenvolupament",
     synopsis:
-      "Entrellaça una investigació actual amb una trobada imaginada el 1967 entre Leni Riefenstahl i Llorenç Villalonga per examinar la reputació artística i la responsabilitat política.",
+      "Elena, una investigadora barcelonina, reconeix en unes imatges d'arxiu rodades a Mallorca una manera de filmar que li recorda Leni Riefenstahl. La intuïció no basta per atribuir-li la pel·lícula: necessita identificar una casa, reconstruir el recorregut de la bobina i trobar documents que sostenguin la hipòtesi. Per això viatja a l'illa, on coneix en Marc, un historiador que l'ajudarà a reconstruir el passat a partir d'aquelles imatges.",
     awards: [
       "Beca de creació de la Institució de les Lletres Catalanes (2026) per a autors consolidats"
     ],
