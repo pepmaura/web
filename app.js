@@ -27,7 +27,7 @@ const WORK_MEDIA = {
   "la-medusa": { src: "assets/obres/la-medusa.webp", rawPoster: true, fit: "contain", bg: "#FF880A" },
   "hamlet-party": { src: "assets/obres/hamlet-party.webp", fit: "contain" },
   "victor-i-el-monstre": { src: "assets/obres/victor-i-el-monstre.webp", fit: "contain" },
-  merceria: { src: "assets/obres/merceria.webp", fit: "cover" }
+  merceria: { src: "assets/obres/merceria.webp", fit: "contain" }
 };
 
 const RECENT_PROJECT_IDS = [
@@ -38,7 +38,8 @@ const RECENT_PROJECT_IDS = [
   "el-mal-germa",
   "la-medusa",
   "hamlet-party",
-  "victor-i-el-monstre"
+  "victor-i-el-monstre",
+  "merceria"
 ];
 
 function getInitialLang() {
