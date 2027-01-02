@@ -4,7 +4,7 @@ import {
   PRESS_QUOTES,
   TRANSLATIONS,
   PUBLIC_LINKS
-} from "./data.js?v=22";
+} from "./data.js?v=23";
 import {
   SUPPORTED_LANGS,
   UI_STRINGS,
@@ -12,7 +12,7 @@ import {
   localizeTimeline,
   localizePress,
   localizePublicLinks
-} from "./i18n.js?v=22";
+} from "./i18n.js?v=23";
 import { initGallery } from "./gallery.js?v=9";
 
 const INITIAL_VISIBLE_ROWS = 8;

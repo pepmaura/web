@@ -860,6 +860,16 @@ const TIMELINE_I18N = {
       place: "Ensenyaments Artístics Superiors de les Illes Balears (EASIB)"
     },
     {
+      period: "Desde 2025",
+      role: "Miembro del jurado",
+      place: "Premi de la Crítica dels Escriptors Valencians"
+    },
+    {
+      period: "Desde 2023",
+      role: "Miembro del jurado",
+      place: "Premi Born de Teatre"
+    },
+    {
       period: "2019–2023",
       role: "Director gerente",
       place: "Fundació Teatre Principal de Palma"
@@ -900,6 +910,16 @@ const TIMELINE_I18N = {
       period: "Present",
       role: "Communications Coordinator",
       place: "Higher Artistic Education of the Balearic Islands (EASIB)"
+    },
+    {
+      period: "Since 2025",
+      role: "Jury member",
+      place: "Premi de la Crítica dels Escriptors Valencians"
+    },
+    {
+      period: "Since 2023",
+      role: "Jury member",
+      place: "Premi Born de Teatre"
     },
     {
       period: "2019–2023",

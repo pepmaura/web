@@ -554,6 +554,16 @@ export const TIMELINE = [
     place: "Ensenyaments Artístics Superiors de les Illes Balears (EASIB)"
   },
   {
+    period: "Des de 2025",
+    role: "Membre del jurat",
+    place: "Premi de la Crítica dels Escriptors Valencians"
+  },
+  {
+    period: "Des de 2023",
+    role: "Membre del jurat",
+    place: "Premi Born de Teatre"
+  },
+  {
     period: "2019–2023",
     role: "Director gerent",
     place: "Fundació Teatre Principal de Palma"
