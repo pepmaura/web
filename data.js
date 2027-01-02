@@ -110,7 +110,7 @@ export const WORKS = [
     awardLabel: "Millor text Teatre de Barra",
     format: "Teatre breu",
     synopsis:
-      "Homenatge a Guillem March ambientat en un bar intemporal on un dibuixant desorientat conversa amb una clienta habitual sobre la identitat i el pas del temps.",
+      "Homenatge a Guillem March. En un bar fora de l'espai i el temps, un personatge desorientat que ha perdut la memòria conversa amb una clienta que conduirà la seva consciència fins a un lloc inesperat.",
     awards: ["Premi al millor text a Teatre de Barra (Palma, 2025)"],
     production: "Escrita i dirigida per Josep R. Cerdà per a Teatre de Barra (Palma, 2025). Intèrprets: Aina Zuazaga i Àlex Tejedor.",
     links: [
