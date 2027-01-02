@@ -1584,6 +1584,47 @@ h3 {
     font-size: 0.6875rem;
   }
 
+  .hero-stage {
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    align-content: start;
+  }
+
+  .hero-media {
+    position: relative;
+    inset: auto;
+    margin-block-start: 3.75rem;
+    aspect-ratio: 16 / 9;
+    background-color: var(--stage-deep);
+  }
+
+  .hero-img {
+    display: block;
+    object-fit: cover;
+    object-position: 50% 48%;
+    transform: none;
+    will-change: auto;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 19, 36, 0.35) 0%,
+      transparent 22%,
+      transparent 74%,
+      var(--stage-deep) 100%
+    );
+  }
+
+  .hero-content {
+    padding-block: 1.5rem 2.5rem;
+    gap: 2rem;
+  }
+
+  .hero-copy {
+    will-change: auto;
+  }
+
   .hero-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;

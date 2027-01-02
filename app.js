@@ -513,6 +513,7 @@ function renderLinks() {
 // Header scroll backdrop & 2.5D layered parallax
 function setupScrollDepth() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobileHero = window.matchMedia("(max-width: 680px)");
   const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
 
   let ticking = false;
@@ -523,6 +524,10 @@ function setupScrollDepth() {
     if (prefersReduced) return;
     const vh = window.innerHeight;
     for (const el of parallaxEls) {
+      if (isMobileHero.matches && el.closest(".hero-stage")) {
+        el.style.transform = "";
+        continue;
+      }
       const rect = el.parentElement.getBoundingClientRect();
       if (rect.bottom < -120 || rect.top > vh + 120) continue;
       const speed = parseFloat(el.dataset.parallax) || 0;
@@ -545,6 +550,7 @@ function setupScrollDepth() {
 
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate, { passive: true });
+  isMobileHero.addEventListener?.("change", requestUpdate);
   update();
 }
 
