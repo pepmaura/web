@@ -478,8 +478,8 @@ export const WORKS = [
     links: [
       {
         label: "Curtmetratge Merceria",
-        description: "vimeo.com",
-        url: "https://vimeo.com/56644964/41d485d862"
+        description: "youtube.com",
+        url: "https://youtu.be/z6wJAFpYi3U"
       },
       {
         label: "Article a Núvol",

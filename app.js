@@ -4,7 +4,7 @@ import {
   PRESS_QUOTES,
   TRANSLATIONS,
   PUBLIC_LINKS
-} from "./data.js?v=19";
+} from "./data.js?v=20";
 import {
   SUPPORTED_LANGS,
   UI_STRINGS,
@@ -26,7 +26,8 @@ const WORK_MEDIA = {
   "el-mal-germa": { src: "assets/obres/el-mal-germa.webp", fit: "contain" },
   "la-medusa": { src: "assets/obres/la-medusa.webp", rawPoster: true, fit: "contain", bg: "#FF880A" },
   "hamlet-party": { src: "assets/obres/hamlet-party.webp", fit: "contain" },
-  "victor-i-el-monstre": { src: "assets/obres/victor-i-el-monstre.webp", fit: "contain" }
+  "victor-i-el-monstre": { src: "assets/obres/victor-i-el-monstre.webp", fit: "contain" },
+  merceria: { src: "assets/obres/merceria.webp", fit: "cover" }
 };
 
 const RECENT_PROJECT_IDS = [
@@ -211,7 +212,9 @@ function populateWorkDialog(work) {
     if (dialogImage.complete) syncOrientation();
   } else if (dialogImageWrap) {
     dialogImageWrap.hidden = true;
+    dialogImage.onload = null;
     dialogImage.removeAttribute("src");
+    dialogImage.alt = "";
   }
 
   if (work.awards && work.awards.length > 0) {
